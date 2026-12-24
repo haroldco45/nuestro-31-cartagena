@@ -1,5 +1,5 @@
 /* Cartagena te cuenta — funciona sin internet (Vibras Positivas HM) */
-const V = 'ctc-app-v1';
+const V = 'ctc-app-v2';
 const APP = ['./', 'index.html', 'estilo.css', 'app.js', 'datos.js', 'medios.js', 'manifest.json', 'icon-192.png', 'lib/leaflet.js', 'lib/leaflet.css', 'lib/bricolage.woff2', 'lib/figtree.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(APP)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('ctc-app-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));

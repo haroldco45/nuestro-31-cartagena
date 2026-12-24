@@ -93,7 +93,7 @@ const PARADAS = [
     'They dug thousands of canals to manage floods and grow food. What is so hard for us today, they solved more than a thousand years ago.'],
   q: { es: ['¿Para qué cavaban canales los zenúes?', ['Para manejar las inundaciones', 'Para esconder oro', 'Para pelear con piratas']], en: ['Why did the Zenú dig canals?', ['To manage floods', 'To hide gold', 'To fight pirates']] } },
 
-{ id: 'inquisicion', r: 'centro', c: [10.42300, -75.5514], f: [100286362, 167863737],
+{ id: 'inquisicion', r: 'centro', c: [10.42300, -75.5514], f: [167863738, 167863737],
   t: { es: 'Palacio de la Inquisición', en: 'Palace of the Inquisition' }, s: { es: 'La ventana de las denuncias', en: 'The window of accusations' },
   es: ['Qué portada tan bella para un lugar tan temido. La Inquisición llegó a Cartagena en mil seiscientos diez, y este palacio se terminó en mil setecientos setenta.',
     'Busquen en la pared de la calle lateral una ventana pequeña con una cruz. Se conoce como la ventana de las denuncias. Allí, sin dar la cara, cualquiera podía acusar a un vecino.',
@@ -177,7 +177,7 @@ const PARADAS = [
     'A guide’s tip: visit them all before buying, compare, and ask who made each piece. And remember, the vueltiao hat is Zenú heritage too.'],
   q: { es: ['¿Cuántas bóvedas hay?', ['Veintitrés', 'Diez', 'Cien']], en: ['How many vaults are there?', ['Twenty-three', 'Ten', 'One hundred']] } },
 
-{ id: 'sanfelipe', r: 'heroica', c: [10.4225, -75.5392], f: [99947677, 99945571, 99946417],
+{ id: 'sanfelipe', r: 'heroica', c: [10.4225, -75.5392], f: [99947132, 99946417],
   t: { es: 'Castillo San Felipe', en: 'San Felipe Castle' }, s: { es: 'Blas de Lezo contra una flota gigante', en: 'Blas de Lezo against a giant fleet' },
   es: ['Este cerro se llamaba San Lázaro. En mil seiscientos cincuenta y siete quedó listo un fuerte pequeño, con unos cuantos cañones. Un siglo después, Antonio de Arévalo lo convirtió en este gigante de piedra.',
     'Vamos a mil setecientos cuarenta y uno. El almirante inglés Edward Vernon llega con unos ciento ochenta barcos y más de veinte mil hombres. Adentro hay unos tres mil defensores y seis navíos.',
@@ -235,7 +235,7 @@ const PARADAS = [
     'Think of that as the twelve grapes and the big dinner draw near. There was a December here with nothing on the table, for the freedom we enjoy today.'],
   q: { es: ['¿Cuántos mártires fueron fusilados?', ['Nueve', 'Tres', 'Cincuenta']], en: ['How many martyrs were shot?', ['Nine', 'Three', 'Fifty']] } },
 
-{ id: 'trinidad', r: 'heroica', c: [10.4207, -75.5454], f: [99629700, 63454271],
+{ id: 'trinidad', r: 'heroica', c: [10.4207, -75.5454], f: [63454261, 63454271],
   t: { es: 'Getsemaní y la Trinidad', en: 'Getsemaní and Trinity Square' }, s: { es: 'Donde arrancó la independencia', en: 'Where independence began' },
   es: ['Siéntense en las gradas, como hacen los vecinos. Getsemaní era el arrabal: el barrio de artesanos, pescadores y negros y mulatos libres. El centro miraba por encima del hombro a esta gente, y esta gente cambió la historia.',
     'Aquí vivía Pedro Romero, un herrero que fundía campanas y armas. Alrededor de él se organizaron los Lanceros de Getsemaní.',
@@ -263,7 +263,7 @@ const PARADAS = [
     'People still argue over who owns the treasure. But before it is a treasure, it is a graveyard. Look at the horizon and greet them with respect.'],
   q: { es: ['¿Qué salió del San José en 2025?', ['Un cañón, una taza y tres monedas', 'Un cofre lleno de esmeraldas', 'El mástil completo']], en: ['What came up from the San José in 2025?', ['A cannon, a cup and three coins', 'A chest of emeralds', 'The whole mast']] } },
 
-{ id: 'rosario', r: 'mar', c: [10.1735, -75.76], f: [63453897, 63453883],
+{ id: 'rosario', r: 'mar', c: [10.1735, -75.76], f: [63453922, 63453883],
   t: { es: 'Islas del Rosario', en: 'Rosario Islands' }, s: { es: 'Una ciudad debajo del agua', en: 'A city under the water' },
   es: ['Debajo de esa agua transparente hay otra ciudad amurallada, y esta la construyeron animales diminutos.',
     'Los corales parecen piedras o plantas, pero son animales. Crecen muy despacio, apenas unos centímetros al año, y muchos ni eso. Un arrecife del tamaño de una casa puede llevar siglos creciendo.',
@@ -379,6 +379,10 @@ const PARADAS = [
 
 /* Fotos de Wikimedia Commons: [archivo, ancho, autor, licencia] */
 const FOTOS = {
+  167863738: ['Colombia, Cartagena, Palacio de la Inquisición.jpg', 5184, 'Dr. Thomas Liptak', 'CC BY-SA 4.0'],
+  63454261: ['Plaza Trinidad, Getsemani Street Scene, Cartagena, Colombia (24503272541).jpg', 2047, 'Joe Ross', 'CC BY-SA 2.0'],
+  99947132: ['Castillo San Felipe de Barajas, Cartagena 14.jpg', 4000, 'Bgag', 'CC BY-SA 4.0'],
+  63453922: ['Cocolise Isla Resort, Islas del Rosario (23938766464).jpg', 2047, 'Joe Ross', 'CC BY-SA 2.0'],
   100184283: ['View of Cartagena from Convento de Santa Cruz de la Popa 01.jpg', 4085, 'Bgag', 'CC BY-SA 4.0'],
   99544408: ['Sector Antiguo de Cartagena, Colombia 01.jpg', 10690, 'Bgag', 'CC BY-SA 4.0'],
   99544091: ['Puerta del Reloj, Cartagena 03.jpg', 4800, 'Bgag', 'CC BY-SA 4.0'],
@@ -391,7 +395,6 @@ const FOTOS = {
   100285432: ['Iglesia de San Pedro Claver, Cartagena 06.jpg', 2592, 'Bgag', 'CC BY-SA 4.0'],
   124482966: ['Plaza Bolívar (Cartagena de Indias, Colombia 2016).jpg', 2448, 'Natalia Wilson', 'CC BY-SA 2.0'],
   30792436: ['Plaza de Bolívar, Cartagena (189095874).jpg', 1280, 'Edgar Jiménez', 'CC BY-SA 2.0'],
-  100286362: ['Palacio de la Inquisición, Cartagena 01.jpg', 2255, 'Bgag', 'CC BY-SA 4.0'],
   167863737: ['Colombia, Cartagena, Palacio de la Inquisición (Patio).jpg', 3456, 'Dr. Thomas Liptak', 'CC BY-SA 4.0'],
   63453202: ['The steeple of the Cathedral of Cartagena, Colombia (23973710179).jpg', 1356, 'Joe Ross', 'CC BY-SA 2.0'],
   100286122: ['Catedral de Santa Catalina de Alejandría, Cartagena 03.jpg', 3029, 'Bgag', 'CC BY-SA 4.0'],
@@ -403,8 +406,6 @@ const FOTOS = {
   138780249: ['Busto de García Márquez en el Claustro La Merced Unicartagena.jpg', 1001, 'Esteban B.H.', 'CC BY-SA 4.0'],
   63453387: ['Galeria de las Bovedas, Cartagena, Colombia (24051810139).jpg', 2047, 'Joe Ross', 'CC BY-SA 2.0'],
   167639867: ['Colombia, Cartagena, Las Bóvedas.jpg', 3456, 'Dr. Thomas Liptak', 'CC BY-SA 4.0'],
-  99947677: ['Castillo San Felipe de Barajas, Cartagena 25.jpg', 3967, 'Bgag', 'CC BY-SA 4.0'],
-  99945571: ['Castillo San Felipe de Barajas, Cartagena 01.jpg', 3550, 'Bgag', 'CC BY-SA 4.0'],
   99946417: ['Statue of Blas de Lezo, Cartagena.jpg', 3632, 'Bgag', 'CC BY-SA 4.0'],
   84294444: ['Patio Convento de la Popa CTG 11 2019 1844.jpg', 3000, 'Mariordo', 'CC BY-SA 4.0'],
   100184009: ['Convento de Santa Cruz de la Popa 03.jpg', 3097, 'Bgag', 'CC BY-SA 4.0'],
@@ -412,11 +413,9 @@ const FOTOS = {
   6042673: ['Cartagena de Indias, monumento a la India Catalina1.jpg', 708, 'Ealmagro', 'CC BY-SA 4.0'],
   21835226: ['Camellón de Los Mártires 2.jpg', 3888, 'Martinduquea', 'CC BY-SA 3.0'],
   99548434: ['Muelle de Los Pegasos, Cartagena.jpg', 4738, 'Bgag', 'CC BY-SA 4.0'],
-  99629700: ['Plaza de la Santísima Trinidad, Cartagena.jpg', 2066, 'Bgag', 'CC BY-SA 4.0'],
   63454271: ['Getsemani Street Scene, Cartagena, Colombia (24290038690).jpg', 2047, 'Joe Ross', 'CC BY-SA 2.0'],
   97982080: ['Fuerte de San Fernando Cartagena (2009) 03.jpg', 3072, 'Zandcee', 'CC BY-SA 4.0'],
   7150219: ["Wager's Action off Cartagena, 28 May 1708.jpg", 2000, 'Samuel Scott, c. 1743', 'Dominio público'],
-  63453897: ['Cocolise Isla Resort, Islas del Rosario (23938753124).jpg', 2047, 'Joe Ross', 'CC BY-SA 2.0'],
   63453883: ['Cocolise Isla Resort, Islas del Rosario (23938741544).jpg', 2047, 'Joe Ross', 'CC BY-SA 2.0'],
   65862745: ['Vista de Playa Blanca - Isla Barú.jpg', 4516, 'TitiNicola', 'CC BY-SA 4.0'],
   65862748: ['Atardecer en Playa Blanca - Isla Barú.jpg', 4608, 'TitiNicola', 'CC BY-SA 4.0'],

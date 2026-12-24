@@ -19,7 +19,7 @@ const de = r => PARADAS.filter(p => p.r === r);
 let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3800); }
 
 /* ---------- Vistas ---------- */
-const HERO = [99544091, 84690067, 99947677, 100184283, 55672383, 63453897];
+const HERO = [99544091, 84690067, 99947132, 100184283, 55672383, 65862745];
 function arco(p) { return `<button class="arco ${cur === p.id && !au.paused ? 'son' : ''}" data-id="${p.id}" onclick="abrir('${p.id}')"><span class="ph" ${bg(p.f[0])}>${vistos.has(p.id) ? `<span class="visto">${X('Visitado', 'Visited')}</span>` : `<span class="dur">${mm(dur(p.id))}</span>`}</span><b>${L(p.t)}</b><small>${L(p.s)}</small></button>`; }
 function bloqueHoy() {
   const h = hoyISO(), r = RUTAS.find(x => x.fecha === h);
