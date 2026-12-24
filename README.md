@@ -22,3 +22,6 @@ App: https://haroldco45.github.io/nuestro-31-cartagena/
 GitHub → Settings → Pages → rama `main`, carpeta `/ (root)`.
 
 Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados.
+
+## guia/ — Cartagena te cuenta
+Audioguía en español e inglés: 26 historias narradas, mapa, reto familiar y uso sin internet. Los textos están en `guia/datos.js`; los audios en `guia/audio/`.

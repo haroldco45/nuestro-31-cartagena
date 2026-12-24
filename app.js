@@ -203,6 +203,7 @@ const TIPS = [
 const V = {};
 const head = (title, sub) => `<button class="back" onclick="go('home')">${L(T.back)}</button><div class="sec-head" style="margin-top:0"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
 const TILES = [
+  { id: 'guia', href: 'guia/', ph: 'reloj', t: { es: 'Cartagena te cuenta', en: 'Cartagena tells you' }, s: { es: 'Audioguía: 26 historias para oír en cada lugar', en: 'Audio guide: 26 stories to hear at each place' }, w: true },
   { id: 'plan', ph: 'murallas', t: { es: 'El plan día por día', en: 'Day-by-day plan' }, s: { es: '5 días, con horas y cómo llegar', en: '5 days, with times and directions' }, w: true },
   { id: 'nye', ph: 'fireworks', b: { es: 'El 31', en: 'NYE' }, t: { es: 'Dónde pasamos el 31', en: 'Where we spend NYE' }, s: { es: 'Fiestas con orquesta y calculadora', en: 'Parties with live bands and calculator' }, w: true },
   { id: 'money', ph: 'familia', t: { es: 'Cuentas del paseo', en: 'Trip money' }, s: { es: 'Gastos comunes divididos', en: 'Shared costs split' } },
@@ -223,7 +224,7 @@ V.home = () => `
     <div class="lc c3"><div class="lab">${L({ es: 'Vamos', en: 'Travelling' })}</div><div class="big" id="people-n">${store.get('people', 20)}</div><div class="sub muted">${L({ es: 'personas (cámbialo en Cuentas)', en: 'people (change it in Money)' })}</div></div>
   </div>
   <div id="today-box"></div>
-  <div class="ptiles">${TILES.map(s => `<button class="pt ${s.b ? 'hot' : ''} ${s.w ? 'wide' : ''}" ${s.b ? `data-badge="${esc(L(s.b))}"` : ''} ${photo(s.ph)} onclick="go('${s.id}')"><b>${L(s.t)}</b><small>${L(s.s)}</small></button>`).join('')}</div>
+  <div class="ptiles">${TILES.map(s => `<button class="pt ${s.b ? 'hot' : ''} ${s.w ? 'wide' : ''}" ${s.b ? `data-badge="${esc(L(s.b))}"` : ''} ${photo(s.ph)} onclick="${s.href ? `location.href='${s.href}'` : `go('${s.id}')`}"><b>${L(s.t)}</b><small>${L(s.s)}</small></button>`).join('')}</div>
   <div class="card mt2 reveal">
     <h3>${L({ es: 'Dirección del Airbnb', en: 'Airbnb address' })}</h3>
     <p class="small muted">${L({ es: 'Guárdala aquí. Si alguien se pierde, la app lo lleva de vuelta o se la muestra a un taxista. Solo queda en tu celular.', en: 'Save it here. If someone gets lost, the app takes them back or shows it to a driver. It stays on your phone only.' })}</p>
