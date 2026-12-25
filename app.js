@@ -1,6 +1,6 @@
 /* =========================================================
    Nuestro Fin de Año en Cartagena — Vibras Positivas HM
-   App familiar del paseo a Cartagena: 29 de diciembre de 2026 al 2 de enero de 2027.
+   App familiar del paseo a Cartagena: 30 de diciembre de 2026 al 2 de enero de 2027.
    Bilingüe (ES/EN). Sin emojis ni íconos: fotos reales de Wikipedia / Wikimedia Commons.
    ========================================================= */
 'use strict';
@@ -28,18 +28,18 @@ const linkBtn = (href, txt, cls = '') => `<a class="btn ${cls}" href="${href}" t
 const GUIA = 'https://cartagena-para-latinos.netlify.app/';
 
 /* ---------- Fechas del paseo (hora Colombia) ---------- */
-const START = new Date('2026-12-29T00:00:00-05:00');
+const START = new Date('2026-12-30T00:00:00-05:00');
 const END = new Date('2027-01-02T23:59:59-05:00');
 const NYE = new Date('2027-01-01T00:00:00-05:00');
 
 /* ---------- Textos de interfaz ---------- */
 const T = {
   appName: { es: 'Nuestro Fin de Año', en: 'Our New Year' },
-  tagline: { es: 'Cartagena en familia · 29 dic – 2 ene', en: 'Cartagena with family · 29 Dec – 2 Jan' },
-  nHome: { es: 'Inicio', en: 'Home' }, nPlan: { es: 'Plan', en: 'Plan' }, nNye: { es: 'El 31', en: 'NYE' }, nList: { es: 'Lista', en: 'List' },
+  tagline: { es: 'Cartagena en familia · 30 dic – 2 ene', en: 'Cartagena with family · 30 Dec – 2 Jan' },
+  nHome: { es: 'Inicio', en: 'Home' }, nPlan: { es: 'Plan', en: 'Plan' }, nNye: { es: 'El 31', en: 'NYE' }, nList: { es: 'Lista', en: 'List' }, nStay: { es: 'Casa', en: 'Stay' },
   footNote: {
-    es: 'Planes y precios de referencia: confirma cada uno antes de pagar. Para papeles, transporte, salud y emergencias usa la guía Cartagena para Latinos. Mapa en Google Maps. Fotos: Wikipedia / Wikimedia Commons. Clima: Open-Meteo.',
-    en: 'Plans and prices are for reference: confirm each before paying. For transport, health and emergencies use the Cartagena for Latinos guide. Maps on Google Maps. Photos: Wikipedia / Wikimedia Commons. Weather: Open-Meteo.'
+    es: 'Planes y precios de referencia: confirma cada uno antes de pagar. Para papeles, transporte, salud y emergencias usa la guía Cartagena para Latinos. Mapa en Google Maps. Fotos: Wikipedia / Wikimedia Commons; las del apartamento, del anuncio en Booking. Clima: Open-Meteo.',
+    en: 'Plans and prices are for reference: confirm each before paying. For transport, health and emergencies use the Cartagena for Latinos guide. Maps on Google Maps. Photos: Wikipedia / Wikimedia Commons; apartment photos from the Booking listing. Weather: Open-Meteo.'
   },
   updated: { es: 'Información verificada', en: 'Information checked' },
   installT: { es: 'Instala la app en tu celular para tener el plan a la mano en el paseo.', en: 'Install the app on your phone to keep the plan handy on the trip.' },
@@ -47,7 +47,7 @@ const T = {
   tapClose: { es: '(Toca para cerrar)', en: '(Tap to close)' },
   back: { es: '‹ Volver al inicio', en: '‹ Back to home' }
 };
-const VERIFIED = '26 oct 2026';
+const VERIFIED = '25 dic 2026';
 
 /* ---------- Fotos reales ---------- */
 const PH = {
@@ -74,6 +74,8 @@ const PH = {
   cartagena: ['Cartagena, Colombia', 'Cartagena Colombia aerial']
 };
 const PHOTO_CACHE = store.get('photos', {});
+// Fotos propias del repositorio (carpeta fotos/)
+Object.assign(PHOTO_CACHE, { aptPiscina: 'fotos/piscina.jpg', aptSala: 'fotos/sala.jpg', aptCocina: 'fotos/cocina.jpg', aptFachada: 'fotos/fachada.jpg', aptVista: 'fotos/vista.jpg', aptNoche: 'fotos/noche.jpg' });
 function fbColor(key) { let h = 0; for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; }
 const photo = key => `data-ph="${key}" style="--fb:${fbColor(key)}"`;
 async function wikiBatch(titles) {
@@ -121,38 +123,56 @@ function paintPhotos(root = document) {
 
 /* ---------- El plan día por día ---------- */
 // Cada parada: [hora, título, detalle, foto, gratis?, lat, lon]
+// `car` = aviso de pico y placa de 24 horas (Decreto 0593 de 2026, hasta el 15 de enero de 2027)
 const DAYS = [
-  { date: '2026-12-29', t: { es: 'Martes 29: llegada y la ciudad vieja', en: 'Tuesday 29: arrival and the old city' }, ph: 'reloj', stops: [
-    [{ es: 'Mañana', en: 'Morning' }, { es: 'Llegada y acomodo en el Airbnb', en: 'Arrive and settle into the Airbnb' }, { es: 'Repartir cuartos, conectar el wifi y guardar la dirección en esta app.', en: 'Hand out rooms, connect the wifi and save the address in this app.' }, 'bocagrande', true],
-    [{ es: 'Mediodía', en: 'Midday' }, { es: 'Mercado para la semana', en: 'Groceries for the week' }, { es: 'Agua, desayunos y lo del 31. Comprar en grupo sale más barato que comer afuera todos los días.', en: 'Water, breakfasts and New Year\'s Eve supplies. Buying as a group beats eating out every day.' }, 'familia', false],
+  { date: '2026-12-30', t: { es: 'Miércoles 30: llegada y la ciudad vieja', en: 'Wednesday 30: arrival and the old city' }, ph: 'reloj',
+    car: { es: 'Pico y placa todo el día en Bocagrande, Centro y Getsemaní: hoy no circulan placas terminadas en 5 y 6, desde las 6:00 a. m. hasta las 6:00 a. m. de mañana. También aplica a motos.', en: 'All-day plate restriction in Bocagrande, Centro and Getsemaní: plates ending in 5 and 6 can\'t drive today, from 6:00 am to 6:00 am tomorrow. Motorbikes too.' }, stops: [
+    [{ es: 'Al llegar', en: 'On arrival' }, { es: 'Acomodarnos en Bocagrande', en: 'Settle in at Bocagrande' }, { es: 'Repartir cuartos, conectar el wifi y hacer el mercado: agua, desayunos y lo del 31.', en: 'Hand out rooms, connect the wifi and buy groceries: water, breakfasts and New Year\'s Eve supplies.' }, 'aptSala', true],
+    [{ es: 'Tarde', en: 'Afternoon' }, { es: 'Primer chapuzón', en: 'First swim' }, { es: 'La playa queda a unos 2 minutos a pie. El mar se puede usar hasta las 6:00 p. m.', en: 'The beach is about a 2-minute walk. Swimming is allowed until 6:00 pm.' }, 'bocagrande', true],
     [{ es: '4:30 p. m.', en: '4:30 pm' }, { es: 'Caminata por la Ciudad Amurallada', en: 'Walk the Walled City' }, { es: 'Entrar por la Torre del Reloj, Plaza de los Coches, Plaza de Santo Domingo y los balcones con flores.', en: 'In through the Clock Tower, Plaza de los Coches, Santo Domingo Square and the flower balconies.' }, 'coches', true, 10.4226, -75.5493],
-    [{ es: '5:40 p. m.', en: '5:40 pm' }, { es: 'Atardecer sobre la muralla', en: 'Sunset on the city wall' }, { es: 'Subir a la muralla frente al mar para la foto familiar con el sol cayendo.', en: 'Climb the sea wall for the family photo as the sun goes down.' }, 'sunset', true, 10.4268, -75.5508],
+    [{ es: '5:20 p. m.', en: '5:20 pm' }, { es: 'Atardecer sobre la muralla', en: 'Sunset on the city wall' }, { es: 'Subir a la muralla frente al mar para la foto familiar con el sol cayendo.', en: 'Climb the sea wall for the family photo as the sun goes down.' }, 'sunset', true, 10.4268, -75.5508],
     [{ es: 'Noche', en: 'Evening' }, { es: 'Getsemaní y su plaza', en: 'Getsemaní and its square' }, { es: 'Plaza de la Trinidad con música, comida callejera y las luces de diciembre.', en: 'Trinidad Square with music, street food and the December lights.' }, 'getsemani', true, 10.4206, -75.5460]
   ] },
-  { date: '2026-12-30', t: { es: 'Miércoles 30: día de islas', en: 'Wednesday 30: island day' }, ph: 'rosario', stops: [
-    [{ es: '7:30 a. m.', en: '7:30 am' }, { es: 'Muelle de La Bodeguita', en: 'La Bodeguita pier' }, { es: 'Llegar temprano con el plan ya pagado. Además del plan se paga la tasa portuaria.', en: 'Arrive early with the trip already paid. The port tax is paid on top.' }, 'lancha', false, 10.4214, -75.5484],
-    [{ es: 'Mañana', en: 'Morning' }, { es: 'Islas del Rosario', en: 'Rosario Islands' }, { es: 'Agua cristalina y corales. Los que saben nadar, careteo; los niños, siempre con chaleco.', en: 'Crystal water and coral. Swimmers can snorkel; kids always in life jackets.' }, 'rosario', false, 10.1735, -75.7600],
-    [{ es: 'Tarde', en: 'Afternoon' }, { es: 'Playa Blanca y almuerzo', en: 'Playa Blanca and lunch' }, { es: 'Pescado frito con arroz con coco. Preguntar el precio de todo antes de sentarse.', en: 'Fried fish with coconut rice. Ask every price before sitting down.' }, 'playablanca', false, 10.2290, -75.6070],
-    [{ es: 'Noche', en: 'Evening' }, { es: 'Descanso en casa', en: 'Rest at home' }, { es: 'El sol del mar cansa. Comida sencilla y a dormir temprano: mañana es el 31.', en: 'Sea sun wears you out. Simple dinner and early night: tomorrow is New Year\'s Eve.' }, 'bocagrande', true]
-  ] },
-  { date: '2026-12-31', t: { es: 'Jueves 31: el gran día', en: 'Thursday 31: the big day' }, ph: 'fireworks', stops: [
-    [{ es: '6:30 a. m.', en: '6:30 am' }, { es: 'Gran Malecón del Mar', en: 'Gran Malecón del Mar' }, { es: 'El nuevo malecón, gratis: caminar, montar bici y la foto del último amanecer del año antes de que pegue el sol.', en: 'The new promenade, free: walk, cycle and catch the last sunrise of the year before the heat.' }, 'malecon', true, 10.4560, -75.5040],
-    [{ es: 'Mediodía', en: 'Midday' }, { es: 'Almuerzo en casa y siesta', en: 'Lunch at home and a nap' }, { es: 'Guardar energías para la noche larga.', en: 'Save energy for the long night.' }, 'familia', true],
+  { date: '2026-12-31', t: { es: 'Jueves 31: el gran día', en: 'Thursday 31: the big day' }, ph: 'fireworks',
+    car: { es: 'Pico y placa todo el día en Bocagrande, Centro y Getsemaní: hoy no circulan placas terminadas en 7 y 8, hasta las 6:00 a. m. del 1 de enero. Incluye el regreso de la fiesta.', en: 'All-day plate restriction in Bocagrande, Centro and Getsemaní: plates ending in 7 and 8 can\'t drive until 6:00 am on 1 January. That includes the ride home from the party.' }, stops: [
+    [{ es: '7:00 a. m.', en: '7:00 am' }, { es: 'Castillo San Felipe de Barajas', en: 'San Felipe de Barajas Castle' }, { es: 'Temprano, antes del calor. Con cédula colombiana $33.000; niños de 6 a 13 años $16.000; menores de 6, gratis. Confirmar el horario del 31.', en: 'Early, before the heat. COP 33,000 with a Colombian ID; ages 6–13 COP 16,000; under 6 free. Confirm the hours for the 31st.' }, 'sanfelipe', false, 10.4227, -75.5396],
+    [{ es: 'Mediodía', en: 'Midday' }, { es: 'Almuerzo, piscina y siesta', en: 'Lunch, pool and a nap' }, { es: 'Piscina en la azotea con vista a la bahía. Según el anuncio, abre de 9:30 a. m. a 5:30 p. m.', en: 'Rooftop pool with a bay view. The listing says it opens 9:30 am to 5:30 pm.' }, 'aptPiscina', true],
     [{ es: 'Tarde', en: 'Afternoon' }, { es: 'Alistarse y los agüeros', en: 'Get ready and the good-luck rituals' }, { es: 'Las 12 uvas, la ropa amarilla, la maleta para viajar en 2027 y las lentejas en el bolsillo.', en: 'The 12 grapes, yellow clothes, the suitcase for 2027 travel and lentils in your pocket.' }, 'uvas', true],
-    [{ es: '8:00 p. m.', en: '8:00 pm' }, { es: 'La fiesta del 31', en: 'The New Year\'s Eve party' }, { es: 'Cena y orquesta en vivo en un hotel. Mira la sección "El 31" para escoger entre todos.', en: 'Dinner and live band at a hotel. See the "NYE" section to choose together.' }, 'santaclara', false],
-    [{ es: '12:00 a. m.', en: 'Midnight' }, { es: 'Abrazo y fuegos artificiales', en: 'Hugs and fireworks' }, { es: 'El cielo de Cartagena se ilumina sobre la bahía. Abrazo de familia completa.', en: 'The sky over the bay lights up. Whole-family hug.' }, 'fireworks', true]
+    [{ es: '7:00 p. m.', en: '7:00 pm' }, { es: 'Salir para la fiesta', en: 'Leave for the party' }, { es: 'Con tiempo, por los trancones. Mira la sección "El 31" para ver las opciones con orquesta.', en: 'Leave early because of traffic. See the "NYE" section for parties with live bands.' }, 'santaclara', false],
+    [{ es: '12:00 a. m.', en: 'Midnight' }, { es: 'Abrazo y fuegos artificiales', en: 'Hugs and fireworks' }, { es: 'También se ven desde Bocagrande, para los que se queden con los niños.', en: 'They can be seen from Bocagrande too, for anyone staying in with the kids.' }, 'fireworks', true]
   ] },
-  { date: '2027-01-01', t: { es: 'Viernes 1: descanso y playa', en: 'Friday 1: rest and beach' }, ph: 'boquilla', stops: [
-    [{ es: 'Mañana', en: 'Morning' }, { es: 'Dormir hasta tarde', en: 'Sleep in' }, { es: 'Es festivo: muchos negocios abren tarde o no abren.', en: 'It\'s a holiday: many places open late or stay closed.' }, 'familia', true],
-    [{ es: 'Mediodía', en: 'Midday' }, { es: 'Almuerzo en La Boquilla', en: 'Lunch in La Boquilla' }, { es: 'Pueblo de pescadores con playa amplia y pescado frito frente al mar.', en: 'Fishing village with a wide beach and fried fish by the sea.' }, 'pescado', false, 10.4703, -75.4985],
+  { date: '2027-01-01', t: { es: 'Viernes 1: descanso y playa', en: 'Friday 1: rest and beach' }, ph: 'boquilla',
+    car: { es: 'Es festivo: hoy no hay pico y placa. Las placas terminadas en 7 y 8 pueden salir desde las 6:00 a. m.', en: 'Public holiday: no plate restriction today. Plates ending in 7 and 8 can drive from 6:00 am.' }, stops: [
+    [{ es: 'Mañana', en: 'Morning' }, { es: 'Dormir hasta tarde y playa', en: 'Sleep in, then the beach' }, { es: 'Es festivo: muchos negocios abren tarde o no abren. Tener desayuno en casa.', en: 'It\'s a holiday: many places open late or stay closed. Keep breakfast at home.' }, 'bocagrande', true],
+    [{ es: 'Mediodía', en: 'Midday' }, { es: 'Almuerzo en La Boquilla', en: 'Lunch in La Boquilla' }, { es: 'Pueblo de pescadores con playa amplia y pescado frito frente al mar. Llamar antes: somos 24.', en: 'Fishing village with a wide beach and fried fish by the sea. Call ahead: there are 24 of us.' }, 'pescado', false, 10.4703, -75.4985],
     [{ es: 'Tarde', en: 'Afternoon' }, { es: 'Canoa por los manglares', en: 'Canoe through the mangroves' }, { es: 'Paseo tranquilo en canoa con guías del pueblo. Acordar precio por grupo.', en: 'Calm canoe ride with local guides. Agree a group price.' }, 'canoa', false, 10.4703, -75.4985],
-    [{ es: 'Noche', en: 'Evening' }, { es: 'Despedida en casa', en: 'Farewell dinner at home' }, { es: 'Comida de la familia y fotos del viaje.', en: 'Family dinner and trip photos.' }, 'navidad', true]
+    [{ es: 'Si quieren islas', en: 'If you want islands' }, { es: 'Islas del Rosario', en: 'Rosario Islands' }, { es: 'Cambia la playa por las islas. Las lanchas salen entre 7:30 y 9:00 a. m.: confirmar que haya salida el 1. Tasa del muelle: $31.500 en efectivo por persona de más de 90 cm.', en: 'Swap the beach for the islands. Boats leave between 7:30 and 9:00 am: confirm they sail on the 1st. Pier tax: COP 31,500 cash for anyone over 90 cm tall.' }, 'rosario', false, 10.4214, -75.5484],
+    [{ es: 'Noche', en: 'Evening' }, { es: 'Comida de despedida', en: 'Farewell dinner' }, { es: 'Todos juntos, fotos del viaje y maletas listas.', en: 'Everyone together, trip photos and bags packed.' }, 'aptNoche', true]
   ] },
-  { date: '2027-01-02', t: { es: 'Sábado 2: último paseo y regreso', en: 'Saturday 2: last outing and home' }, ph: 'sanfelipe', stops: [
-    [{ es: '8:00 a. m.', en: '8:00 am' }, { es: 'Castillo San Felipe de Barajas', en: 'San Felipe de Barajas Castle' }, { es: 'La fortaleza más grande que construyó España en América, con túneles. Temprano, antes del calor.', en: 'The largest fortress Spain built in the Americas, with tunnels. Early, before the heat.' }, 'sanfelipe', false, 10.4227, -75.5396],
-    [{ es: '10:30 a. m.', en: '10:30 am' }, { es: 'Dulces para llevar', en: 'Sweets to take home' }, { es: 'Portal de los Dulces junto a la Torre del Reloj: cocadas, alegrías y caballitos.', en: 'Portal de los Dulces by the Clock Tower: cocadas, alegrías and caballitos.' }, 'dulces', false, 10.4229, -75.5490],
-    [{ es: 'Mediodía', en: 'Midday' }, { es: 'Entregar el Airbnb y regreso', en: 'Check out and head home' }, { es: 'Revisar cuartos, cargadores y documentos. Buen viaje de regreso.', en: 'Check rooms, chargers and documents. Safe trip home.' }, 'cartagena', true]
+  { date: '2027-01-02', t: { es: 'Sábado 2: dulces y regreso', en: 'Saturday 2: sweets and home' }, ph: 'dulces',
+    car: { es: 'Es sábado: hoy no hay pico y placa.', en: 'It\'s Saturday: no plate restriction today.' }, stops: [
+    [{ es: 'Mañana', en: 'Morning' }, { es: 'Último baño de mar', en: 'Last swim in the sea' }, { es: 'Playa corta y desayuno.', en: 'A short beach visit and breakfast.' }, 'aptFachada', true],
+    [{ es: '9:30 a. m.', en: '9:30 am' }, { es: 'Dulces para llevar', en: 'Sweets to take home' }, { es: 'Portal de los Dulces junto a la Torre del Reloj: cocadas, alegrías y caballitos.', en: 'Portal de los Dulces by the Clock Tower: cocadas, alegrías and caballitos.' }, 'dulces', false, 10.4229, -75.5490],
+    [{ es: 'Antes del mediodía', en: 'Before midday' }, { es: 'Entregar y regreso', en: 'Check out and head home' }, { es: 'Confirmar la hora de salida con el anfitrión. Revisar cuartos, cargadores y documentos.', en: 'Confirm check-out time with the host. Check rooms, chargers and documents.' }, 'cartagena', true]
   ] }
+];
+
+/* ---------- Dónde nos quedamos ---------- */
+// La dirección exacta NO va en el código: el repositorio y la app son públicos.
+// Viaja en el enlace privado (#casa=...) y queda guardada solo en cada celular.
+const STAY = [
+  ['aptPiscina', { es: 'Piscina en la azotea', en: 'Rooftop pool' }, { es: 'Pequeña y poco profunda, con vista a la bahía.', en: 'Small and shallow, with a view of the bay.' }],
+  ['aptSala', { es: 'Sala', en: 'Living room' }, { es: 'Sofá, barra y equipo de sonido.', en: 'Sofa, breakfast bar and stereo.' }],
+  ['aptCocina', { es: 'Cocina y balcón', en: 'Kitchen and balcony' }, { es: 'Nevera grande, comedor y mesa afuera.', en: 'Large fridge, dining table and seating outside.' }],
+  ['aptVista', { es: 'Vista de día', en: 'Daytime view' }, { es: 'Bocagrande y el mar.', en: 'Bocagrande and the sea.' }],
+  ['aptNoche', { es: 'Vista de noche', en: 'Night view' }, { es: 'La bahía iluminada.', en: 'The bay lit up.' }],
+  ['aptFachada', { es: 'Así se ve por fuera', en: 'From the outside' }, { es: 'A pasos de la playa.', en: 'Steps from the beach.' }]
+];
+const NEAR = [
+  [{ es: 'Playa de Bocagrande', en: 'Bocagrande beach' }, { es: '2 min a pie', en: '2 min walk' }, 'Playa de Bocagrande Cartagena'],
+  [{ es: 'Centro comercial Plaza Bocagrande', en: 'Plaza Bocagrande mall' }, { es: '6 min a pie', en: '6 min walk' }, 'Centro Comercial Plaza Bocagrande Cartagena'],
+  [{ es: 'Torre del Reloj', en: 'Clock Tower' }, { es: '4 min en carro', en: '4 min drive' }, 'Torre del Reloj Cartagena'],
+  [{ es: 'Aeropuerto', en: 'Airport' }, { es: '17 min en carro', en: '17 min drive' }, 'Aeropuerto Rafael Núñez Cartagena']
 ];
 
 /* ---------- Opciones para la noche del 31 ---------- */
@@ -161,16 +181,20 @@ const NYE_OPTIONS = [
     d: { es: 'Cena buffet de 8:00 a 11:30 p. m. con música en vivo, fuegos artificiales y fiesta en la Capilla de 12:00 a 3:00 a. m. Traje formal.', en: 'Buffet dinner 8:00–11:30 pm with live music, fireworks and a party in the Chapel from midnight to 3:00 am. Formal dress.' },
     adult: 2100000, child: 800000, priceNote: { es: 'Zona Colonial $2.100.000 adulto · Zona Piscina $2.400.000 · niños de 6 a 12: $800.000', en: 'Colonial Area COP 2.1M adult · Pool Area COP 2.4M · kids 6–12: COP 800k' },
     wa: '573205424176', web: 'https://www.sofitellegendsantaclara.com/offers/new-years-eve-cartagena/' },
-  { id: 'americas', ph: 'bocagrande', n: 'Hotel Las Américas', where: { es: 'Zona norte', en: 'North zone' }, ok: false,
-    d: { es: 'Su fiesta de Año Nuevo es tradición en Cartagena, con orquestas en vivo y fuegos. El cartel y los precios de 2026 todavía no están publicados: pregúntalos.', en: 'Its New Year party is a Cartagena tradition, with live bands and fireworks. The 2026 line-up and prices aren\'t published yet: ask.' },
-    adult: 0, child: 0, priceNote: { es: 'Precio 2026 por confirmar', en: '2026 price to be confirmed' }, q: 'Hotel Las Américas Cartagena' },
-  { id: 'hilton', ph: 'bocagrande', n: 'Hilton Cartagena', where: { es: 'El Laguito', en: 'El Laguito' }, ok: false,
-    d: { es: 'Celebra Navidad y fin de año con cena y fiesta frente al mar. Pide el programa de 2026.', en: 'Holds Christmas and New Year dinners and a party by the sea. Ask for the 2026 programme.' },
-    adult: 0, child: 0, priceNote: { es: 'Precio 2026 por confirmar', en: '2026 price to be confirmed' }, q: 'Hilton Cartagena' },
+  { id: 'baluarte', ph: 'murallas', n: 'Baluarte San Francisco Javier', where: { es: 'Sobre la muralla, Centro', en: 'On the city wall, Centro' }, ok: true,
+    d: { es: 'De 8:00 p. m. a 2:00 a. m., con orquesta en vivo, DJ, buffet, brindis y fuegos artificiales.', en: '8:00 pm to 2:00 am, with live band, DJ, buffet, toast and fireworks.' },
+    adult: 1950000, child: 950000, priceNote: { es: 'Zona 1 $1.950.000 · Zona 2 $2.150.000 · VIP $2.350.000 · niños de 5 a 12: $950.000 · menores de 5 no pagan', en: 'Zone 1 COP 1.95M · Zone 2 COP 2.15M · VIP COP 2.35M · ages 5–12 COP 950k · under 5 free' },
+    wa: '573042091627', web: 'https://colombialuxurygroup.com/ano-nuevo-en-cartagena/' },
+  { id: 'americas', ph: 'boquilla', n: 'Hotel Las Américas', where: { es: 'Zona norte', en: 'North zone' }, ok: true,
+    d: { es: 'Gran Cena San Silvestre. Confirma cupo, horario y orquesta con el hotel.', en: 'San Silvestre gala dinner. Confirm space, times and band with the hotel.' },
+    adult: 1400000, child: 700000, priceNote: { es: 'Desde $1.400.000 adulto · niños de 7 a 12 desde $700.000 · menores de 7 no pagan', en: 'From COP 1.4M adult · ages 7–12 from COP 700k · under 7 free' }, web: 'https://colombialuxurygroup.com/ano-nuevo-en-cartagena/', q: 'Hotel Las Américas Cartagena' },
+  { id: 'hilton', ph: 'aptNoche', n: 'Hilton Cartagena', where: { es: 'El Laguito, cerca de Bocagrande', en: 'El Laguito, near Bocagrande' }, ok: true,
+    d: { es: 'Fiesta de San Silvestre "Paraíso Antillano", 7:00 p. m. Es la más cercana al apartamento. Pregunta precio, orquesta y cupo para el grupo.', en: '"Paraíso Antillano" New Year\'s Eve party, 7:00 pm. The closest one to the apartment. Ask about price, band and group space.' },
+    adult: 0, child: 0, priceNote: { es: 'Precio por confirmar', en: 'Price to be confirmed' }, web: 'https://cartagenasocial.club/navidad-en-cartagena/', q: 'Hilton Cartagena' },
   { id: 'estelar', ph: 'bocagrande', n: 'Estelar Cartagena de Indias', where: { es: 'Bocagrande', en: 'Bocagrande' }, ok: false,
     d: { es: 'Organiza fiesta de fin de año. Pide el programa de 2026 y si hay precio de grupo.', en: 'Throws a New Year party. Ask for the 2026 programme and any group rate.' },
     adult: 0, child: 0, priceNote: { es: 'Precio 2026 por confirmar', en: '2026 price to be confirmed' }, q: 'Estelar Cartagena de Indias Hotel' },
-  { id: 'casa', ph: 'fireworks', n: { es: 'En casa con la familia', en: 'At home with family' }, where: { es: 'El Airbnb', en: 'The Airbnb' }, ok: true,
+  { id: 'casa', ph: 'fireworks', n: { es: 'En casa con la familia', en: 'At home with family' }, where: { es: 'El apartamento', en: 'The apartment' }, ok: true,
     d: { es: 'Cena hecha entre todos, música propia y salir a ver los fuegos sobre la bahía o desde la playa de Bocagrande. El plan más económico.', en: 'Dinner made together, our own music and out to watch fireworks over the bay or from Bocagrande beach. The cheapest plan.' },
     adult: 0, child: 0, priceNote: { es: 'Solo el mercado de la cena', en: 'Just the dinner groceries' } }
 ];
@@ -181,7 +205,7 @@ const PACK = [
   { es: 'Pinta para la noche del 31 (y algo amarillo)', en: 'Outfit for New Year\'s Eve (and something yellow)' },
   { es: 'Bloqueador, gafas, gorra y repelente', en: 'Sunscreen, sunglasses, cap and repellent' },
   { es: 'Medicamentos de cada uno y botiquín básico', en: 'Personal medicines and a basic first-aid kit' },
-  { es: 'Cargadores y una extensión para el Airbnb', en: 'Chargers and an extension lead for the Airbnb' },
+  { es: 'Cargadores y una extensión para el apartamento', en: 'Chargers and an extension lead for the apartment' },
   { es: 'Efectivo en billetes pequeños para playas y propinas', en: 'Cash in small notes for beaches and tips' },
   { es: 'Bolsa plástica para celulares en la lancha', en: 'Plastic bag for phones on the boat' },
   { es: 'Toalla de playa por persona', en: 'One beach towel each' },
@@ -190,8 +214,10 @@ const PACK = [
 ];
 
 const TIPS = [
-  { es: 'Fin de año es temporada alta: reservar la lancha a las islas y la fiesta del 31 con semanas de anticipación.', en: 'New Year is high season: book the island boat and the NYE party weeks ahead.' },
-  { es: 'Con unas 20 personas, pedir siempre precio de grupo: lanchas, restaurantes, canoas y fiestas.', en: 'With about 20 people, always ask for a group price: boats, restaurants, canoes and parties.' },
+  { es: 'Fin de año es temporada alta: confirmar ya la fiesta del 31 y, si van a las islas, la lancha.', en: 'New Year is high season: confirm the NYE party now, and the boat if you\'re going to the islands.' },
+  { es: 'Somos 24: pedir siempre precio de grupo: lanchas, restaurantes, canoas y fiestas.', en: 'There are 24 of us: always ask for a group price: boats, restaurants, canoes and parties.' },
+  { es: 'Dividirse en grupos de 6, cada uno con un adulto responsable, y ponerles a los niños una manilla con un celular.', en: 'Split into groups of 6, each with a responsible adult, and give kids a wristband with a phone number.' },
+  { es: 'Si van en van o buseta, preguntarle al conductor por el permiso y la ruta: el transporte especial tiene vías restringidas en temporada.', en: 'If you travel by van or minibus, ask the driver about permits and route: special transport is restricted on some roads in high season.' },
   { es: 'Nombrar un tesorero y anotar los gastos comunes en la calculadora de la app.', en: 'Name a treasurer and log shared costs in the app calculator.' },
   { es: 'Los niños, siempre con un adulto asignado en playa y en la lancha.', en: 'Kids always with an assigned adult on the beach and boat.' },
   { es: 'La pólvora en la calle quema: verla de lejos y cuidar a los niños.', en: 'Street fireworks burn: watch from a distance and mind the kids.' },
@@ -204,8 +230,9 @@ const V = {};
 const head = (title, sub) => `<button class="back" onclick="go('home')">${L(T.back)}</button><div class="sec-head" style="margin-top:0"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
 const TILES = [
   { id: 'guia', href: 'guia/', ph: 'reloj', t: { es: 'Cartagena te cuenta', en: 'Cartagena tells you' }, s: { es: 'Audioguía: 26 historias para oír en cada lugar', en: 'Audio guide: 26 stories to hear at each place' }, w: true },
-  { id: 'plan', ph: 'murallas', t: { es: 'El plan día por día', en: 'Day-by-day plan' }, s: { es: '5 días, con horas y cómo llegar', en: '5 days, with times and directions' }, w: true },
-  { id: 'nye', ph: 'fireworks', b: { es: 'El 31', en: 'NYE' }, t: { es: 'Dónde pasamos el 31', en: 'Where we spend NYE' }, s: { es: 'Fiestas con orquesta y calculadora', en: 'Parties with live bands and calculator' }, w: true },
+  { id: 'plan', ph: 'murallas', t: { es: 'El plan día por día', en: 'Day-by-day plan' }, s: { es: '4 días, con horas y cómo llegar', en: '4 days, with times and directions' }, w: true },
+  { id: 'stay', ph: 'aptPiscina', t: { es: 'Dónde nos quedamos', en: 'Where we\'re staying' }, s: { es: 'Fotos, piscina y qué queda cerca', en: 'Photos, pool and what\'s nearby' }, w: true },
+  { id: 'nye', ph: 'fireworks', b: { es: 'El 31', en: 'NYE' }, t: { es: 'Dónde pasamos el 31', en: 'Where we spend NYE' }, s: { es: 'Fiestas con precios y calculadora', en: 'Parties with live bands and calculator' }, w: true },
   { id: 'money', ph: 'familia', t: { es: 'Cuentas del paseo', en: 'Trip money' }, s: { es: 'Gastos comunes divididos', en: 'Shared costs split' } },
   { id: 'list', ph: 'playablanca', t: { es: 'Lista para empacar', en: 'Packing list' }, s: { es: 'Que no se quede nada', en: 'Leave nothing behind' } },
   { id: 'tips', ph: 'lancha', t: { es: 'Consejos', en: 'Tips' }, s: { es: 'Temporada alta y grupo grande', en: 'High season, big group' } },
@@ -214,22 +241,22 @@ const TILES = [
 
 V.home = () => `
   <div class="hero" id="hero"><div class="dots" id="hero-dots"></div><span class="cap" id="hero-cap"></span>
-    <div class="in"><span class="kicker">${L({ es: '29 de diciembre – 2 de enero', en: '29 December – 2 January' })}</span>
+    <div class="in"><span class="kicker">${L({ es: '30 de diciembre – 2 de enero', en: '30 December – 2 January' })}</span>
       <h1>${L({ es: 'Nuestro fin de año en Cartagena', en: 'Our New Year in Cartagena' })}</h1>
       <p>${L({ es: 'Todo el paseo de la familia en un solo lugar: el plan de cada día, dónde pasar el 31, las cuentas y la lista para empacar.', en: 'The whole family trip in one place: each day\'s plan, where to spend New Year\'s Eve, the money and the packing list.' })}</p></div></div>
   <div id="countdown"></div>
   <div class="live">
     <div class="lc dark"><div class="lab">${L({ es: 'Clima en Cartagena', en: 'Cartagena weather' })}</div><div class="big" id="wx-now"><span class="spin"></span></div><div class="sub" id="wx-sub"></div></div>
     <div class="lc sea"><div class="lab">${L({ es: 'Hora Colombia', en: 'Colombia time' })}</div><div class="big" id="clk">--:--</div><div class="sub" id="clk-sub"></div></div>
-    <div class="lc c3"><div class="lab">${L({ es: 'Vamos', en: 'Travelling' })}</div><div class="big" id="people-n">${store.get('people', 20)}</div><div class="sub muted">${L({ es: 'personas (cámbialo en Cuentas)', en: 'people (change it in Money)' })}</div></div>
+    <div class="lc c3"><div class="lab">${L({ es: 'Vamos', en: 'Travelling' })}</div><div class="big" id="people-n">${store.get('people', 24)}</div><div class="sub muted">${L({ es: 'personas (cámbialo en Cuentas)', en: 'people (change it in Money)' })}</div></div>
   </div>
   <div id="today-box"></div>
   <div class="ptiles">${TILES.map(s => `<button class="pt ${s.b ? 'hot' : ''} ${s.w ? 'wide' : ''}" ${s.b ? `data-badge="${esc(L(s.b))}"` : ''} ${photo(s.ph)} onclick="${s.href ? `location.href='${s.href}'` : `go('${s.id}')`}"><b>${L(s.t)}</b><small>${L(s.s)}</small></button>`).join('')}</div>
   <div class="card mt2 reveal">
-    <h3>${L({ es: 'Dirección del Airbnb', en: 'Airbnb address' })}</h3>
+    <h3>${L({ es: 'Dirección del apartamento', en: 'Apartment address' })}</h3>
     <p class="small muted">${L({ es: 'Guárdala aquí. Si alguien se pierde, la app lo lleva de vuelta o se la muestra a un taxista. Solo queda en tu celular.', en: 'Save it here. If someone gets lost, the app takes them back or shows it to a driver. It stays on your phone only.' })}</p>
     <div class="row mt"><input id="my-addr" placeholder="${L({ es: 'Ej: Edificio, apartamento, calle, barrio', en: 'E.g. building, flat, street, district' })}" value="${esc(store.get('addr', ''))}"><button class="btn red" onclick="saveAddr()">${L({ es: 'Guardar', en: 'Save' })}</button></div>
-    <div class="btns"><button class="btn sm" onclick="routeHome()">${L({ es: 'Llévame a casa', en: 'Take me home' })}</button><button class="btn sm ghost" onclick="openShow()">${L({ es: 'Mostrar al taxista', en: 'Show the driver' })}</button><button class="btn sm ghost" onclick="shareApp()">${L({ es: 'Compartir con la familia', en: 'Share with family' })}</button></div>
+    <div class="btns"><button class="btn sm" onclick="routeHome()">${L({ es: 'Llévame a casa', en: 'Take me home' })}</button><button class="btn sm ghost" onclick="openShow()">${L({ es: 'Mostrar al taxista', en: 'Show the driver' })}</button><button class="btn sm ghost" onclick="shareApp()">${L({ es: 'Compartir la app', en: 'Share the app' })}</button><button class="btn sm red" onclick="shareAddr()">${L({ es: 'Mandar la dirección a la familia', en: 'Send the address to family' })}</button></div>
   </div>`;
 
 let dayTab = 0;
@@ -240,26 +267,37 @@ V.plan = () => `
 function dayBody() {
   const d = DAYS[dayTab];
   return `<div class="hero" style="min-height:200px" ${photo(d.ph)}><div class="in"><span class="kicker">${dateLong(d.date)}</span><h1 style="font-size:2.1rem">${L(d.t)}</h1></div></div>
+  <div class="note ${/7 y 8, hasta|5 y 6, desde/.test(d.car.es) ? 'red' : 'ok'}" style="margin-bottom:12px"><b>${L({ es: 'Si van en carro', en: 'If you drive' })}.</b> ${L(d.car)}</div>
   <div class="rail">${d.stops.map(s => `<article class="place"><div class="ph" ${photo(s[3])}><span class="pill ${s[4] ? 'free' : 'paid'}">${s[4] ? L({ es: 'Gratis', en: 'Free' }) : L({ es: 'Con costo', en: 'Paid' })}</span></div>
     <div class="bd"><span class="small" style="color:var(--red);font-weight:800;text-transform:uppercase">${L(s[0])}</span><h3>${L(s[1])}</h3><p>${L(s[2])}</p>${s[5] ? `<div class="btns"><a class="btn sm red" href="${dir(s[5], s[6])}" target="_blank" rel="noopener">${L({ es: 'Cómo llegar', en: 'Directions' })}</a></div>` : ''}</div></article>`).join('')}</div>
   <p class="small muted mt">${L({ es: 'Desliza para ver todo el día.', en: 'Swipe to see the whole day.' })}</p>`;
 }
 function setDay(i) { dayTab = i; const b = $('#day-body'); if (b) { b.innerHTML = dayBody(); paintPhotos(b); } $$('#day-tabs button').forEach(x => x.classList.toggle('on', +x.dataset.k === i)); }
 
+V.stay = () => `
+  ${head(L({ es: 'Dónde nos quedamos', en: 'Where we\'re staying' }), L({ es: 'Apartamentos en Bocagrande, del 30 de diciembre al 2 de enero.', en: 'Apartments in Bocagrande, 30 December to 2 January.' }))}
+  <div class="rail">${STAY.map(x => `<article class="place"><div class="ph" ${photo(x[0])}></div><div class="bd"><h3>${L(x[1])}</h3><p>${L(x[2])}</p></div></article>`).join('')}</div>
+  <p class="small muted mt">${L({ es: 'Desliza para ver todas las fotos. Fotos del anuncio en Booking: los apartamentos que nos toquen pueden variar.', en: 'Swipe to see every photo. Photos from the Booking listing: our apartments may differ.' })}</p>
+  <div class="sec-head"><h2>${L({ es: 'Qué queda cerca', en: 'What\'s nearby' })}</h2></div>
+  <div class="status-list">${NEAR.map(n => `<div class="sl"><div><b>${L(n[0])}</b><small>${L(n[1])}</small></div><a class="call ink" href="${gmaps(n[2])}" target="_blank" rel="noopener">${L({ es: 'Mapa', en: 'Map' })}</a></div>`).join('')}</div>
+  <div class="note mt2">${L({ es: 'Piscina: la abren de 9:30 a. m. a 5:30 p. m. según el anuncio. Los niños, siempre con un adulto al lado.', en: 'Pool: open 9:30 am to 5:30 pm according to the listing. Kids always with an adult beside them.' })}</div>
+  <div class="card mt2"><h3>${L({ es: 'La dirección exacta', en: 'The exact address' })}</h3><p class="small muted">${L({ es: 'No aparece aquí porque la app es pública. Llega por el WhatsApp de la familia y queda guardada en tu celular.', en: 'It isn\'t shown because this app is public. It comes through the family WhatsApp and is saved on your phone.' })}</p>
+    <div class="btns"><button class="btn sm red" onclick="routeHome()">${L({ es: 'Llévame a casa', en: 'Take me home' })}</button><button class="btn sm ghost" onclick="openShow()">${L({ es: 'Mostrar al taxista', en: 'Show the driver' })}</button></div></div>`;
+
 V.nye = () => `
-  ${head(L({ es: 'Dónde pasamos el 31', en: 'Where we spend NYE' }), L({ es: 'Opciones con orquesta en vivo para escoger entre todos. Solo el Sofitel ya publicó su precio de 2026: a los demás hay que preguntarles.', en: 'Options with live bands to choose together. Only the Sofitel has published 2026 prices: ask the others.' }))}
+  ${head(L({ es: 'Dónde pasamos el 31', en: 'Where we spend NYE' }), L({ es: 'Opciones con orquesta en vivo para escoger entre todos. Precios vistos el 25 de diciembre: confirma cupo antes de pagar, que quedan pocos días.', en: 'Options with live bands to choose together. Prices seen on 25 December: confirm space before paying, time is short.' }))}
   <div class="hero" style="min-height:220px" ${photo('fireworks')}><div class="in"><span class="kicker">${L({ es: 'Jueves 31 de diciembre', en: 'Thursday 31 December' })}</span><h1 style="font-size:2.2rem">${L({ es: 'La noche más esperada', en: 'The most awaited night' })}</h1><p id="nye-left"></p></div></div>
   <div class="status-list">${NYE_OPTIONS.map(o => `<div class="sl reveal" style="align-items:flex-start"><div><b>${esc(L(o.n))}</b> <span class="pill ${o.ok ? 'free' : 'paid'}">${o.ok ? L({ es: 'Confirmado 2026', en: '2026 confirmed' }) : L({ es: 'Por confirmar', en: 'To confirm' })}</span><small>${L(o.where)} · ${L(o.d)}</small><small><b>${L(o.priceNote)}</b></small>
-    <div class="btns">${o.wa ? linkBtn(`https://wa.me/${o.wa}?text=${encodeURIComponent('Hola, quiero información de la fiesta de fin de año 2026 para un grupo familiar de ' + store.get('people', 20) + ' personas.')}`, L({ es: 'Preguntar por WhatsApp', en: 'Ask on WhatsApp' }), 'sm red') : ''}${o.web ? linkBtn(o.web, L({ es: 'Ver oferta', en: 'See offer' }), 'sm') : ''}${o.q ? linkBtn(gmaps(o.q), L({ es: 'Ver hotel', en: 'See hotel' }), 'sm') : ''}<button class="btn sm ghost" onclick="proposeNye('${o.id}')">${L({ es: 'Proponer a la familia', en: 'Propose to family' })}</button></div></div></div>`).join('')}</div>
+    <div class="btns">${o.wa ? linkBtn(`https://wa.me/${o.wa}?text=${encodeURIComponent('Hola, quiero información de la fiesta de fin de año 2026 para un grupo familiar de ' + store.get('people', 24) + ' personas.')}`, L({ es: 'Preguntar por WhatsApp', en: 'Ask on WhatsApp' }), 'sm red') : ''}${o.web ? linkBtn(o.web, L({ es: 'Ver oferta', en: 'See offer' }), 'sm') : ''}${o.q ? linkBtn(gmaps(o.q), L({ es: 'Ver hotel', en: 'See hotel' }), 'sm') : ''}<button class="btn sm ghost" onclick="proposeNye('${o.id}')">${L({ es: 'Proponer a la familia', en: 'Propose to family' })}</button></div></div></div>`).join('')}</div>
   <div class="card mt2 reveal">
     <h3>${L({ es: 'Calculadora del 31', en: 'NYE calculator' })}</h3>
     <div class="grid g3">
       <div><label class="f">${L({ es: 'Precio por adulto', en: 'Price per adult' })}</label><input id="n-a" type="number" min="0" step="10000" value="${store.get('nA', 2100000)}" oninput="calcNye()"></div>
       <div><label class="f">${L({ es: 'Precio por niño', en: 'Price per child' })}</label><input id="n-c" type="number" min="0" step="10000" value="${store.get('nC', 800000)}" oninput="calcNye()"></div>
-      <div><label class="f">${L({ es: 'Adultos / niños', en: 'Adults / kids' })}</label><div class="row"><input id="n-na" type="number" min="0" value="${store.get('nNA', 14)}" oninput="calcNye()"><input id="n-nc" type="number" min="0" value="${store.get('nNC', 6)}" oninput="calcNye()"></div></div>
+      <div><label class="f">${L({ es: 'Adultos / niños', en: 'Adults / kids' })}</label><div class="row"><input id="n-na" type="number" min="0" value="${store.get('nNA', 24)}" oninput="calcNye()"><input id="n-nc" type="number" min="0" value="${store.get('nNC', 0)}" oninput="calcNye()"></div></div>
     </div>
     <div id="nye-out" class="mt"></div>
-    <p class="small muted mt">${L({ es: 'Viene con los precios del Sofitel (zona Colonial). Cambia los valores cuando te den el precio de otro hotel.', en: 'Pre-filled with Sofitel prices (Colonial Area). Change them when another hotel gives you a price.' })}</p>
+    <p class="small muted mt">${L({ es: 'Viene con los precios del Sofitel (zona Colonial). Pon cuántos son adultos y cuántos niños, y cambia los valores cuando te den otro precio.', en: 'Pre-filled with Sofitel prices (Colonial Area). Enter how many are adults and kids, and change prices when you get another quote.' })}</p>
   </div>
   <div class="card mt2 reveal"><h3>${L({ es: 'Agüeros de medianoche', en: 'Midnight good-luck rituals' })}</h3><ul class="small">
     <li>${L({ es: '12 uvas, una por cada campanada, con un deseo cada una.', en: '12 grapes, one per chime, each with a wish.' })}</li>
@@ -271,12 +309,12 @@ V.nye = () => `
 V.money = () => `
   ${head(L({ es: 'Cuentas del paseo', en: 'Trip money' }), L({ es: 'Anota los gastos comunes y la app dice cuánto le toca a cada uno. Se guarda en este celular.', en: 'Log shared costs and the app tells everyone their share. Saved on this phone.' }))}
   <div class="card reveal">
-    <div class="grid g2"><div><label class="f">${L({ es: '¿Cuántos vamos?', en: 'How many of us?' })}</label><input id="m-p" type="number" min="1" value="${store.get('people', 20)}" oninput="setPeople()"></div>
+    <div class="grid g2"><div><label class="f">${L({ es: '¿Cuántos vamos?', en: 'How many of us?' })}</label><input id="m-p" type="number" min="1" value="${store.get('people', 24)}" oninput="setPeople()"></div>
     <div><label class="f">${L({ es: '¿Cuántas familias?', en: 'How many families?' })}</label><input id="m-f" type="number" min="1" value="${store.get('fams', 5)}" oninput="setPeople()"></div></div>
   </div>
   <div class="card mt2 reveal">
     <h3>${L({ es: 'Agregar gasto', en: 'Add a cost' })}</h3>
-    <div class="grid g2"><div><label class="f">${L({ es: 'Qué fue', en: 'What' })}</label><input id="e-t" placeholder="${L({ es: 'Ej: Airbnb, mercado, lancha', en: 'E.g. Airbnb, groceries, boat' })}"></div>
+    <div class="grid g2"><div><label class="f">${L({ es: 'Qué fue', en: 'What' })}</label><input id="e-t" placeholder="${L({ es: 'Ej: apartamento, mercado, lancha', en: 'E.g. apartment, groceries, boat' })}"></div>
     <div><label class="f">${L({ es: 'Valor', en: 'Amount' })}</label><input id="e-v" type="number" min="0" step="1000" placeholder="0"></div></div>
     <div class="btns"><button class="btn red" onclick="addExp()">${L({ es: 'Agregar', en: 'Add' })}</button></div>
   </div>
@@ -318,7 +356,7 @@ function renderCountdown() {
   let html;
   if (now < START) {
     const [d, h, m] = split(START - now);
-    html = `<div class="alert" onclick="go('plan')"><div><span class="kicker" style="background:#fff;color:var(--red)">${L({ es: 'Cuenta regresiva', en: 'Countdown' })}</span><b>${L({ es: 'Falta poco para Cartagena', en: 'Cartagena is almost here' })}</b><div class="small" style="opacity:.92;margin-top:4px">${L({ es: 'Salimos el martes 29 de diciembre. Toca para ver el plan.', en: 'We leave on Tuesday 29 December. Tap to see the plan.' })}</div></div>
+    html = `<div class="alert" onclick="go('plan')"><div><span class="kicker" style="background:#fff;color:var(--red)">${L({ es: 'Cuenta regresiva', en: 'Countdown' })}</span><b>${L({ es: 'Falta poco para Cartagena', en: 'Cartagena is almost here' })}</b><div class="small" style="opacity:.92;margin-top:4px">${L({ es: 'Nos vemos allá el miércoles 30 de diciembre. Toca para ver el plan.', en: 'We\'ll be there on Wednesday 30 December. Tap to see the plan.' })}</div></div>
       <div class="count"><div><strong>${d}</strong><small>${L({ es: 'días', en: 'days' })}</small></div><div><strong>${h}</strong><small>${L({ es: 'horas', en: 'hours' })}</small></div><div><strong>${m}</strong><small>min</small></div></div></div>`;
   } else if (now < NYE) {
     const [d, h, m] = split(NYE - now);
@@ -397,16 +435,16 @@ function addExp() {
 function delExp(i) { const list = store.get('exp', []); list.splice(i, 1); store.set('exp', list); renderExp(); }
 function renderExp() {
   const o = $('#exp-out'); if (!o) return;
-  const list = store.get('exp', []), p = store.get('people', 20), f = store.get('fams', 5);
+  const list = store.get('exp', []), p = store.get('people', 24), f = store.get('fams', 5);
   const tot = list.reduce((s, x) => s + x[1], 0);
   o.innerHTML = `<div class="live" style="margin-top:0"><div class="lc dark"><div class="lab">${L({ es: 'Total gastos comunes', en: 'Total shared costs' })}</div><div class="big">${cop(tot)}</div></div>
     <div class="lc sea"><div class="lab">${L({ es: 'Por persona', en: 'Per person' })}</div><div class="big">${cop(tot / p)}</div><div class="sub">${p} ${L({ es: 'personas', en: 'people' })}</div></div>
     <div class="lc c3"><div class="lab">${L({ es: 'Por familia', en: 'Per family' })}</div><div class="big">${cop(tot / f)}</div><div class="sub muted">${f} ${L({ es: 'familias', en: 'families' })}</div></div></div>
-    <div class="status-list mt">${list.length ? list.map((x, i) => `<div class="sl"><div><b>${esc(x[0])}</b></div><div class="row"><b>${cop(x[1])}</b><button class="btn sm ghost" onclick="delExp(${i})">${L({ es: 'Quitar', en: 'Remove' })}</button></div></div>`).join('') : `<div class="note">${L({ es: 'Todavía no hay gastos. Agrega el Airbnb, el mercado, la lancha y la fiesta del 31.', en: 'No costs yet. Add the Airbnb, groceries, boat and NYE party.' })}</div>`}</div>
+    <div class="status-list mt">${list.length ? list.map((x, i) => `<div class="sl"><div><b>${esc(x[0])}</b></div><div class="row"><b>${cop(x[1])}</b><button class="btn sm ghost" onclick="delExp(${i})">${L({ es: 'Quitar', en: 'Remove' })}</button></div></div>`).join('') : `<div class="note">${L({ es: 'Todavía no hay gastos. Agrega el apartamento, el mercado, la lancha y la fiesta del 31.', en: 'No costs yet. Add the apartment, groceries, boat and NYE party.' })}</div>`}</div>
     ${list.length ? `<div class="btns"><button class="btn red" onclick="shareExp()">${L({ es: 'Mandar cuentas por WhatsApp', en: 'Send totals on WhatsApp' })}</button></div>` : ''}`;
 }
 function shareExp() {
-  const list = store.get('exp', []), p = store.get('people', 20), f = store.get('fams', 5), tot = list.reduce((s, x) => s + x[1], 0);
+  const list = store.get('exp', []), p = store.get('people', 24), f = store.get('fams', 5), tot = list.reduce((s, x) => s + x[1], 0);
   const msg = 'Cuentas del paseo a Cartagena:\n' + list.map(x => `- ${x[0]}: ${cop(x[1])}`).join('\n') + `\n\nTotal: ${cop(tot)}\nPor persona (${p}): ${cop(tot / p)}\nPor familia (${f}): ${cop(tot / f)}`;
   open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
@@ -423,6 +461,20 @@ function restoreChecks() {
 /* ---------- Dirección y compartir ---------- */
 function saveAddr() { const v = $('#my-addr').value.trim(); store.set('addr', v); toast(v ? L({ es: 'Dirección guardada', en: 'Address saved' }) : L({ es: 'Dirección borrada', en: 'Address cleared' })); }
 function routeHome() { const a = store.get('addr', ''); if (!a) { toast(L({ es: 'Primero guarda la dirección', en: 'Save the address first' })); go('home'); return; } open('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(a + ', Cartagena, Colombia'), '_blank', 'noopener'); }
+// Enlace privado: la dirección va después del # y nunca llega al servidor
+function shareAddr() {
+  const a = store.get('addr', ''); if (!a) { toast(L({ es: 'Primero guarda la dirección', en: 'Save the address first' })); return; }
+  const url = location.origin + location.pathname + '#casa=' + encodeURIComponent(a);
+  open('https://wa.me/?text=' + encodeURIComponent(L({ es: 'Familia, abran este enlace y la dirección queda guardada en su celular (no lo reenvíen): ', en: 'Family, open this link and the address is saved on your phone (please don\'t forward it): ' }) + url), '_blank', 'noopener');
+}
+function readAddrLink() {
+  if (!location.hash.startsWith('#casa=')) return false;
+  let a = ''; try { a = decodeURIComponent(location.hash.slice(6)).trim().slice(0, 200); } catch (e) {}
+  history.replaceState(null, '', location.pathname);
+  const old = store.get('addr', '');
+  if (a && a !== old && confirm(L({ es: '¿Guardar esta dirección del apartamento?', en: 'Save this apartment address?' }) + '\n\n' + a)) { store.set('addr', a); toast(L({ es: 'Dirección guardada', en: 'Address saved' })); }
+  return true;
+}
 function openShow() {
   const a = store.get('addr', '');
   if (!a) { toast(L({ es: 'Primero guarda la dirección en Inicio', en: 'Save the address on Home first' })); go('home'); return; }
@@ -436,7 +488,7 @@ function shareApp() {
 }
 
 /* ---------- Hero ---------- */
-const HERO = ['murallas', 'rosario', 'fireworks', 'getsemani', 'malecon', 'playablanca'];
+const HERO = ['aptPiscina', 'murallas', 'rosario', 'fireworks', 'getsemani', 'malecon', 'playablanca'];
 let heroI = 0, heroTimer = null;
 function heroSetup() {
   const h = $('#hero'); if (!h) return;
@@ -445,7 +497,7 @@ function heroSetup() {
   h.dataset.n = ready.length; $$('.slide', h).forEach(s => s.remove());
   ready.forEach((k, i) => { const s = document.createElement('div'); s.className = 'slide' + (i === 0 ? ' on' : ''); s.style.backgroundImage = `url("${PHOTO_CACHE[k]}")`; h.prepend(s); });
   $('#hero-dots').innerHTML = ready.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
-  const cap = $('#hero-cap'); if (cap) cap.textContent = L({ es: 'Fotos: Wikimedia Commons', en: 'Photos: Wikimedia Commons' });
+  const cap = $('#hero-cap'); if (cap) cap.textContent = L({ es: 'Fotos: Wikimedia Commons y Booking', en: 'Photos: Wikimedia Commons and Booking' });
   heroI = 0; clearInterval(heroTimer);
   if (ready.length > 1) heroTimer = setInterval(() => {
     const order = $$('#hero .slide').reverse(); if (!order.length) return;
@@ -455,7 +507,7 @@ function heroSetup() {
 }
 
 /* ---------- Render y navegación ---------- */
-const VIEWS = ['home', 'plan', 'nye', 'money', 'list', 'tips', 'sos'];
+const VIEWS = ['home', 'plan', 'stay', 'nye', 'money', 'list', 'tips', 'sos'];
 let current = 'home';
 function render() {
   document.documentElement.lang = LANG;
@@ -487,8 +539,9 @@ let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; setTimeout(() => $('#install').classList.add('on'), 4000); });
 $('#install-btn').addEventListener('click', async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('#install').classList.remove('on'); });
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-window.addEventListener('hashchange', () => go(location.hash.slice(1) || 'home'));
-current = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+window.addEventListener('hashchange', () => { if (readAddrLink()) { render(); go('stay'); return; } go(location.hash.slice(1) || 'home'); });
+const cameWithAddr = readAddrLink();
+current = cameWithAddr ? 'stay' : VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
 render();
 $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === current));
 setTimeout(() => $('#splash').classList.add('off'), 900);
