@@ -11,7 +11,7 @@ App: https://nuestro-31-cartagena.netlify.app/
 - Dónde pasar el 31: fiestas de hotel con orquesta (Sofitel, Baluarte San Francisco Javier, Las Américas, Hilton y Estelar), opción en casa, botón para proponerla a la familia por WhatsApp y calculadora del costo por familia.
 - Cuentas del paseo: gastos comunes divididos por persona y por familia, y envío por WhatsApp.
 - Lista para empacar, consejos para un grupo grande en temporada alta, emergencias y enlace a la guía Cartagena para Latinos.
-- Sección "Dónde nos quedamos" con fotos. La dirección exacta no va en el código: se manda por enlace privado y queda guardada en el celular, con "Llévame a casa" y "Mostrar al taxista".
+- Sección "Dónde nos quedamos" con fotos. Incluye la dirección del Edificio Portofino, con "Llévame a casa", "Mostrar al taxista" y envío por WhatsApp. Cada quien puede guardar en su celular otra versión con el número de apartamento.
 
 ## Archivos
 

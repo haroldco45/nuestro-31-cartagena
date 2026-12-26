@@ -158,8 +158,10 @@ const DAYS = [
 ];
 
 /* ---------- Dónde nos quedamos ---------- */
-// La dirección exacta NO va en el código: el repositorio y la app son públicos.
-// Viaja en el enlace privado (#casa=...) y queda guardada solo en cada celular.
+// Dirección pública por decisión de Harold (26 dic 2026). Si alguien guarda otra en su celular (con el número de apartamento), esa manda.
+const HOUSE = 'Edificio Portofino, Calle 10 #1-61, Local 5, Bocagrande';
+const HOUSE_MAP = 'Edificio Portofino, Calle 10 #1-61, Bocagrande';
+const addr = () => store.get('addr', '') || HOUSE;
 const STAY = [
   ['aptPiscina', { es: 'Piscina en la azotea', en: 'Rooftop pool' }, { es: 'Pequeña y poco profunda, con vista a la bahía.', en: 'Small and shallow, with a view of the bay.' }],
   ['aptSala', { es: 'Sala', en: 'Living room' }, { es: 'Sofá, barra y equipo de sonido.', en: 'Sofa, breakfast bar and stereo.' }],
@@ -255,8 +257,8 @@ V.home = () => `
   <div class="ptiles">${TILES.map(s => `<button class="pt ${s.b ? 'hot' : ''} ${s.w ? 'wide' : ''}" ${s.b ? `data-badge="${esc(L(s.b))}"` : ''} ${s.lp ? `style="background-image:url(${s.lp})"` : photo(s.ph)} onclick="${s.href ? `location.href='${s.href}'` : `go('${s.id}')`}"><b>${L(s.t)}</b><small>${L(s.s)}</small></button>`).join('')}</div>
   <div class="card mt2 reveal">
     <h3>${L({ es: 'Dirección del apartamento', en: 'Apartment address' })}</h3>
-    <p class="small muted">${L({ es: 'Guárdala aquí. Si alguien se pierde, la app lo lleva de vuelta o se la muestra a un taxista. Solo queda en tu celular.', en: 'Save it here. If someone gets lost, the app takes them back or shows it to a driver. It stays on your phone only.' })}</p>
-    <div class="row mt"><input id="my-addr" placeholder="${L({ es: 'Ej: Edificio, apartamento, calle, barrio', en: 'E.g. building, flat, street, district' })}" value="${esc(store.get('addr', ''))}"><button class="btn red" onclick="saveAddr()">${L({ es: 'Guardar', en: 'Save' })}</button></div>
+    <p class="small muted">${L({ es: 'Si alguien se pierde, la app lo lleva de vuelta o se la muestra a un taxista. Puedes agregarle el número de apartamento: ese cambio solo queda en tu celular.', en: 'If someone gets lost, the app takes them back or shows it to a driver. You can add the apartment number: that change stays on your phone only.' })}</p>
+    <div class="row mt"><input id="my-addr" placeholder="${L({ es: 'Ej: Edificio, apartamento, calle, barrio', en: 'E.g. building, flat, street, district' })}" value="${esc(addr())}"><button class="btn red" onclick="saveAddr()">${L({ es: 'Guardar', en: 'Save' })}</button></div>
     <div class="btns"><button class="btn sm" onclick="routeHome()">${L({ es: 'Llévame a casa', en: 'Take me home' })}</button><button class="btn sm ghost" onclick="openShow()">${L({ es: 'Mostrar al taxista', en: 'Show the driver' })}</button><button class="btn sm ghost" onclick="shareApp()">${L({ es: 'Compartir la app', en: 'Share the app' })}</button><button class="btn sm red" onclick="shareAddr()">${L({ es: 'Mandar la dirección a la familia', en: 'Send the address to family' })}</button></div>
   </div>`;
 
@@ -277,13 +279,13 @@ function setDay(i) { dayTab = i; const b = $('#day-body'); if (b) { b.innerHTML 
 
 V.stay = () => `
   ${head(L({ es: 'Dónde nos quedamos', en: 'Where we\'re staying' }), L({ es: 'Apartamentos en Bocagrande, del 30 de diciembre al 2 de enero.', en: 'Apartments in Bocagrande, 30 December to 2 January.' }))}
+  <div class="card" style="margin-bottom:16px"><h3>Apartamentos en Edificio Portofino</h3><p>Calle 10 #1-61, Local 5, Bocagrande<br>Cartagena de Indias, 130015</p>
+    <div class="btns"><button class="btn sm red" onclick="routeHome()">${L({ es: 'Llévame a casa', en: 'Take me home' })}</button><button class="btn sm ghost" onclick="openShow()">${L({ es: 'Mostrar al taxista', en: 'Show the driver' })}</button><button class="btn sm ghost" onclick="shareAddr()">${L({ es: 'Mandar por WhatsApp', en: 'Send on WhatsApp' })}</button></div></div>
   <div class="rail">${STAY.map(x => `<article class="place"><div class="ph" ${photo(x[0])}></div><div class="bd"><h3>${L(x[1])}</h3><p>${L(x[2])}</p></div></article>`).join('')}</div>
   <p class="small muted mt">${L({ es: 'Desliza para ver todas las fotos. Fotos del anuncio en Booking: los apartamentos que nos toquen pueden variar.', en: 'Swipe to see every photo. Photos from the Booking listing: our apartments may differ.' })}</p>
   <div class="sec-head"><h2>${L({ es: 'Qué queda cerca', en: 'What\'s nearby' })}</h2></div>
   <div class="status-list">${NEAR.map(n => `<div class="sl"><div><b>${L(n[0])}</b><small>${L(n[1])}</small></div><a class="call ink" href="${gmaps(n[2])}" target="_blank" rel="noopener">${L({ es: 'Mapa', en: 'Map' })}</a></div>`).join('')}</div>
-  <div class="note mt2">${L({ es: 'Piscina: la abren de 9:30 a. m. a 5:30 p. m. según el anuncio. Los niños, siempre con un adulto al lado.', en: 'Pool: open 9:30 am to 5:30 pm according to the listing. Kids always with an adult beside them.' })}</div>
-  <div class="card mt2"><h3>${L({ es: 'La dirección exacta', en: 'The exact address' })}</h3><p class="small muted">${L({ es: 'No aparece aquí porque la app es pública. Llega por el WhatsApp de la familia y queda guardada en tu celular.', en: 'It isn\'t shown because this app is public. It comes through the family WhatsApp and is saved on your phone.' })}</p>
-    <div class="btns"><button class="btn sm red" onclick="routeHome()">${L({ es: 'Llévame a casa', en: 'Take me home' })}</button><button class="btn sm ghost" onclick="openShow()">${L({ es: 'Mostrar al taxista', en: 'Show the driver' })}</button></div></div>`;
+  <div class="note mt2">${L({ es: 'Piscina: la abren de 9:30 a. m. a 5:30 p. m. según el anuncio. Los niños, siempre con un adulto al lado.', en: 'Pool: open 9:30 am to 5:30 pm according to the listing. Kids always with an adult beside them.' })}</div>`;
 
 V.nye = () => `
   ${head(L({ es: 'Dónde pasamos el 31', en: 'Where we spend NYE' }), L({ es: 'Opciones con orquesta en vivo para escoger entre todos. Precios vistos el 25 de diciembre: confirma cupo antes de pagar, que quedan pocos días.', en: 'Options with live bands to choose together. Prices seen on 25 December: confirm space before paying, time is short.' }))}
@@ -461,12 +463,10 @@ function restoreChecks() {
 
 /* ---------- Dirección y compartir ---------- */
 function saveAddr() { const v = $('#my-addr').value.trim(); store.set('addr', v); toast(v ? L({ es: 'Dirección guardada', en: 'Address saved' }) : L({ es: 'Dirección borrada', en: 'Address cleared' })); }
-function routeHome() { const a = store.get('addr', ''); if (!a) { toast(L({ es: 'Primero guarda la dirección', en: 'Save the address first' })); go('home'); return; } open('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(a + ', Cartagena, Colombia'), '_blank', 'noopener'); }
-// Enlace privado: la dirección va después del # y nunca llega al servidor
+const mapHome = () => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent((store.get('addr', '') || HOUSE_MAP) + ', Cartagena, Colombia');
+function routeHome() { open(mapHome(), '_blank', 'noopener'); }
 function shareAddr() {
-  const a = store.get('addr', ''); if (!a) { toast(L({ es: 'Primero guarda la dirección', en: 'Save the address first' })); return; }
-  const url = location.origin + location.pathname + '#casa=' + encodeURIComponent(a);
-  open('https://wa.me/?text=' + encodeURIComponent(L({ es: 'Familia, abran este enlace y la dirección queda guardada en su celular (no lo reenvíen): ', en: 'Family, open this link and the address is saved on your phone (please don\'t forward it): ' }) + url), '_blank', 'noopener');
+  open('https://wa.me/?text=' + encodeURIComponent(L({ es: 'Familia, aquí nos quedamos en Cartagena: ', en: 'Family, this is where we are staying in Cartagena: ' }) + addr() + '. ' + L({ es: 'Cómo llegar: ', en: 'Directions: ' }) + mapHome()), '_blank', 'noopener');
 }
 function readAddrLink() {
   if (!location.hash.startsWith('#casa=')) return false;
@@ -477,8 +477,7 @@ function readAddrLink() {
   return true;
 }
 function openShow() {
-  const a = store.get('addr', '');
-  if (!a) { toast(L({ es: 'Primero guarda la dirección en Inicio', en: 'Save the address on Home first' })); go('home'); return; }
+  const a = addr();
   $('#show-big').innerHTML = 'Buenas, por favor llévenos a esta dirección:<br><span class="small muted" style="font-family:Barlow">Please take us to this address:</span>';
   $('#show-addr').textContent = a; $('#showcard').classList.add('on');
 }

@@ -1,5 +1,5 @@
 /* Nuestro Fin de Año en Cartagena — Service Worker (Vibras Positivas HM) */
-const VERSION = 'fam31-v4';
+const VERSION = 'fam31-v5';
 const SHELL = ['./', './index.html', './app.js', './manifest.json', './icon-192.png', './icon-512.png',
   './fotos/piscina.jpg', './fotos/sala.jpg', './fotos/cocina.jpg', './fotos/vista.jpg', './fotos/noche.jpg', './fotos/fachada.jpg'];
 
