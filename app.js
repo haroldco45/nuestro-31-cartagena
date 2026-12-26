@@ -229,6 +229,7 @@ const TIPS = [
 const V = {};
 const head = (title, sub) => `<button class="back" onclick="go('home')">${L(T.back)}</button><div class="sec-head" style="margin-top:0"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
 const TILES = [
+  { id: 'registro', href: 'registro/', lp: 'fotos/sala.jpg', t: { es: 'Registro adelantado', en: 'Early check-in' }, s: { es: 'Deja listos los datos que pide la recepción', en: 'Get the details reception asks for ready' }, w: true, b: { es: 'Llénalo ya', en: 'Do it now' } },
   { id: 'guia', href: 'guia/', ph: 'reloj', t: { es: 'Cartagena te cuenta', en: 'Cartagena tells you' }, s: { es: 'Audioguía: 26 historias para oír en cada lugar', en: 'Audio guide: 26 stories to hear at each place' }, w: true },
   { id: 'plan', ph: 'murallas', t: { es: 'El plan día por día', en: 'Day-by-day plan' }, s: { es: '4 días, con horas y cómo llegar', en: '4 days, with times and directions' }, w: true },
   { id: 'stay', ph: 'aptPiscina', t: { es: 'Dónde nos quedamos', en: 'Where we\'re staying' }, s: { es: 'Fotos, piscina y qué queda cerca', en: 'Photos, pool and what\'s nearby' }, w: true },
@@ -251,7 +252,7 @@ V.home = () => `
     <div class="lc c3"><div class="lab">${L({ es: 'Vamos', en: 'Travelling' })}</div><div class="big" id="people-n">${store.get('people', 24)}</div><div class="sub muted">${L({ es: 'personas (cámbialo en Cuentas)', en: 'people (change it in Money)' })}</div></div>
   </div>
   <div id="today-box"></div>
-  <div class="ptiles">${TILES.map(s => `<button class="pt ${s.b ? 'hot' : ''} ${s.w ? 'wide' : ''}" ${s.b ? `data-badge="${esc(L(s.b))}"` : ''} ${photo(s.ph)} onclick="${s.href ? `location.href='${s.href}'` : `go('${s.id}')`}"><b>${L(s.t)}</b><small>${L(s.s)}</small></button>`).join('')}</div>
+  <div class="ptiles">${TILES.map(s => `<button class="pt ${s.b ? 'hot' : ''} ${s.w ? 'wide' : ''}" ${s.b ? `data-badge="${esc(L(s.b))}"` : ''} ${s.lp ? `style="background-image:url(${s.lp})"` : photo(s.ph)} onclick="${s.href ? `location.href='${s.href}'` : `go('${s.id}')`}"><b>${L(s.t)}</b><small>${L(s.s)}</small></button>`).join('')}</div>
   <div class="card mt2 reveal">
     <h3>${L({ es: 'Dirección del apartamento', en: 'Apartment address' })}</h3>
     <p class="small muted">${L({ es: 'Guárdala aquí. Si alguien se pierde, la app lo lleva de vuelta o se la muestra a un taxista. Solo queda en tu celular.', en: 'Save it here. If someone gets lost, the app takes them back or shows it to a driver. It stays on your phone only.' })}</p>

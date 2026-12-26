@@ -25,3 +25,6 @@ Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados.
 
 ## guia/ — Cartagena te cuenta
 Audioguía en español e inglés: 26 historias narradas, mapa, reto familiar y uso sin internet. Los textos están en `guia/datos.js`; los audios en `guia/audio/`.
+
+## registro/ — Registro adelantado
+Cada familia llena en su celular los datos que pide la recepción y los envía por WhatsApp; quien organiza los pega en «Grupo» y saca el listado por apartamento. No hay servidor: nunca se deben subir datos de huéspedes a este repositorio, que es público.
