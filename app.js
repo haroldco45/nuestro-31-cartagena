@@ -227,12 +227,44 @@ const TIPS = [
   { es: 'El 1 de enero es festivo: muchas cosas cierran. Tener comida en casa.', en: '1 January is a holiday: many places close. Keep food at home.' }
 ];
 
+/* ---------- Cartagena a tu lado (Secretaría de Turismo, atuladocartagena.com) ---------- */
+const ATL = 'https://atuladocartagena.com/';
+const CHAT_WA = '573042511127';
+const CHAT_ASK = [
+  [{ es: 'Tarifa de taxi', en: 'Taxi fare' }, 'Hola, ¿cuál es la tarifa oficial de taxi desde Bocagrande (Calle 10) hasta el Centro Histórico?'],
+  [{ es: 'Paseo en coche', en: 'Carriage ride' }, 'Hola, ¿cuál es la tarifa oficial del paseo en coche por el Centro Histórico?'],
+  [{ es: 'Me cobraron de más', en: 'I was overcharged' }, 'Hola, quiero reportar un cobro excesivo a un turista. Fue en: ']
+];
+const CAT = [
+  [{ es: 'Bocagrande, Playa 2', en: 'Bocagrande, Beach 2' }, { es: 'Frente al Hotel Cartagena Plaza, en nuestro mismo barrio. Todos los días, 8:00 a. m. a 6:00 p. m.', en: 'Opposite Hotel Cartagena Plaza, in our own district. Every day, 8:00 am to 6:00 pm.' }, 'Hotel Cartagena Plaza Bocagrande Cartagena'],
+  [{ es: 'Plaza de la Paz', en: 'Plaza de la Paz' }, { es: 'Frente a la Torre del Reloj. Todos los días, 9:00 a. m. a 6:00 p. m.', en: 'Opposite the Clock Tower. Every day, 9:00 am to 6:00 pm.' }, 'Plaza de la Paz Torre del Reloj Cartagena'],
+  [{ es: 'Muelle de la Bodeguita', en: 'La Bodeguita Pier' }, { es: 'Frente a la puerta 3, donde salen las lanchas. Lunes a viernes, 8:00 a. m. a 7:00 p. m.; sábados hasta las 5:00 p. m.', en: 'Opposite gate 3, where the boats leave. Monday to Friday, 8:00 am to 7:00 pm; Saturdays until 5:00 pm.' }, 'Muelle de la Bodeguita Cartagena']
+];
+const CARE = [
+  { es: 'Preguntar cuánto cuesta y dejarlo acordado antes de comer, subirse o recibir cualquier servicio.', en: 'Ask the price and agree it before eating, boarding or accepting any service.' },
+  { es: 'Leer la cuenta completa antes de pagarla.', en: 'Read the whole bill before paying it.' },
+  { es: 'Para las islas, salir únicamente de un muelle autorizado.', en: 'For the islands, leave only from an authorised pier.' },
+  { es: 'Contratar paseos solo con operadores autorizados.', en: 'Book tours only with authorised operators.' },
+  { es: 'Sacar plata en cajeros de banco y cambiar moneda en casas autorizadas.', en: 'Use bank ATMs and change money at authorised exchange offices.' },
+  { es: 'No aceptar comida ni trago de desconocidos.', en: 'Don\'t accept food or drinks from strangers.' },
+  { es: 'Celulares, bolsos y cámaras, siempre a la vista en la playa.', en: 'Keep phones, bags and cameras in sight on the beach.' },
+  { es: 'Al apartamento solo entra gente conocida y registrada en la recepción.', en: 'Only people we know, registered at reception, come up to the apartment.' }
+];
+const CALLS = [
+  [{ es: 'Bomberos', en: 'Fire brigade' }, { es: 'Incendios y rescates', en: 'Fire and rescue' }, '119'],
+  [{ es: 'Urgencias médicas (CRUED)', en: 'Medical emergencies (CRUED)' }, { es: 'Centro regulador de urgencias', en: 'Emergency coordination centre' }, '125'],
+  [{ es: 'Guardacostas', en: 'Coast Guard' }, { es: 'Emergencia en el mar. En la lancha: radio VHF, canal 16', en: 'Emergency at sea. On the boat: VHF radio, channel 16' }, '146'],
+  [{ es: 'Tránsito (DATT)', en: 'Traffic (DATT)' }, { es: 'Choques y problemas en la vía', en: 'Crashes and road problems' }, '133']
+];
+const callRow = (n, d, tel, txt) => `<div class="sl"><div><b>${L(n)}</b><small>${L(d)}</small></div><a class="call" href="tel:${tel}">${txt || tel}</a></div>`;
+
 /* ---------- Vistas ---------- */
 const V = {};
 const head = (title, sub) => `<button class="back" onclick="go('home')">${L(T.back)}</button><div class="sec-head" style="margin-top:0"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
 const TILES = [
   { id: 'registro', href: 'registro/', lp: 'fotos/sala.jpg', t: { es: 'Registro adelantado', en: 'Early check-in' }, s: { es: 'Deja listos los datos que pide la recepción', en: 'Get the details reception asks for ready' }, w: true, b: { es: 'Llénalo ya', en: 'Do it now' } },
   { id: 'guia', href: 'guia/', ph: 'reloj', t: { es: 'Cartagena te cuenta', en: 'Cartagena tells you' }, s: { es: 'Audioguía: 26 historias para oír en cada lugar', en: 'Audio guide: 26 stories to hear at each place' }, w: true },
+  { id: 'ciudad', ph: 'bocagrande', t: { es: 'Cartagena a tu lado', en: 'Cartagena by your side' }, s: { es: 'Tarifas, puntos de información y a quién acudir', en: 'Fares, info points and who to turn to' }, w: true, b: { es: 'Canales oficiales', en: 'Official' } },
   { id: 'plan', ph: 'murallas', t: { es: 'El plan día por día', en: 'Day-by-day plan' }, s: { es: '4 días, con horas y cómo llegar', en: '4 days, with times and directions' }, w: true },
   { id: 'stay', ph: 'aptPiscina', t: { es: 'Dónde nos quedamos', en: 'Where we\'re staying' }, s: { es: 'Fotos, piscina y qué queda cerca', en: 'Photos, pool and what\'s nearby' }, w: true },
   { id: 'nye', ph: 'fireworks', b: { es: 'El 31', en: 'NYE' }, t: { es: 'Dónde pasamos el 31', en: 'Where we spend NYE' }, s: { es: 'Fiestas con precios y calculadora', en: 'Parties with live bands and calculator' }, w: true },
@@ -261,6 +293,30 @@ V.home = () => `
     <div class="row mt"><input id="my-addr" placeholder="${L({ es: 'Ej: Edificio, apartamento, calle, barrio', en: 'E.g. building, flat, street, district' })}" value="${esc(addr())}"><button class="btn red" onclick="saveAddr()">${L({ es: 'Guardar', en: 'Save' })}</button></div>
     <div class="btns"><button class="btn sm" onclick="routeHome()">${L({ es: 'Llévame a casa', en: 'Take me home' })}</button><button class="btn sm ghost" onclick="openShow()">${L({ es: 'Mostrar al taxista', en: 'Show the driver' })}</button><button class="btn sm ghost" onclick="shareApp()">${L({ es: 'Compartir la app', en: 'Share the app' })}</button><button class="btn sm red" onclick="shareAddr()">${L({ es: 'Mandar la dirección a la familia', en: 'Send the address to family' })}</button></div>
   </div>`;
+
+V.ciudad = () => `
+  ${head(L({ es: 'Cartagena a tu lado', en: 'Cartagena by your side' }), L({ es: 'Los canales de la Secretaría de Turismo para saber precios, pedir información o reclamar.', en: 'The Tourism Office channels to check prices, get information or complain.' }))}
+  <div class="hero" style="min-height:220px" ${photo('coches')}><div class="in"><span class="kicker">${L({ es: 'Antes de subirse o pagar', en: 'Before you board or pay' })}</span><h1 style="font-size:2.1rem">${L({ es: 'Pregunta la tarifa oficial', en: 'Ask for the official fare' })}</h1></div></div>
+  <div class="card"><h3>${L({ es: 'Chat de la ciudad por WhatsApp', en: 'City chat on WhatsApp' })}</h3>
+    <p class="small">${L({ es: 'Informa tarifas de taxis y coches y recibe reportes de abusos o documentos perdidos. Toca una pregunta y sale escrita. 304 251 1127.', en: 'Gives taxi and carriage fares and takes reports of overcharging or lost documents. Tap a question and it comes pre-written in Spanish. +57 304 251 1127.' })}</p>
+    <div class="btns">${CHAT_ASK.map((q, i) => linkBtn(`https://wa.me/${CHAT_WA}?text=${encodeURIComponent(q[1])}`, L(q[0]), i ? 'sm' : 'sm red')).join('')}</div></div>
+  <div class="card mt2"><h3>${L({ es: 'Consulta de precios con Catalina', en: 'Check prices with Catalina' })}</h3>
+    <p class="small">${L({ es: 'La asistente virtual de la Alcaldía para saber cuánto deben cobrar.', en: 'The city\'s virtual assistant, to know what things should cost.' })}</p>
+    <div class="btns">${linkBtn('https://catalina.cartagena.gov.co/', L({ es: 'Abrir Catalina', en: 'Open Catalina' }), 'sm red')}</div></div>
+  <div class="sec-head"><h2>${L({ es: 'Puntos de información', en: 'Information points' })}</h2></div>
+  <div class="status-list">${CAT.map(c => `<div class="sl"><div><b>${L(c[0])}</b><small>${L(c[1])}</small></div><a class="call ink" href="${gmaps(c[2])}" target="_blank" rel="noopener">${L({ es: 'Mapa', en: 'Map' })}</a></div>`).join('')}</div>
+  <p class="small muted mt">${L({ es: 'El 1 de enero es festivo: confirma antes por el chat si abren.', en: '1 January is a holiday: check on the chat first whether they open.' })}</p>
+  <div class="sec-head"><h2>${L({ es: 'Para que no nos tumben', en: 'So we don\'t get ripped off' })}</h2></div>
+  <div class="status-list">${CARE.map((t, i) => `<div class="sl"><div>${num(L(t), i)}</div></div>`).join('')}</div>
+  <div class="sec-head"><h2>${L({ es: 'Si toca reclamar', en: 'If we need to complain' })}</h2></div>
+  <div class="status-list">
+    ${callRow({ es: 'Policía Nacional', en: 'National Police' }, { es: 'Cobros abusivos, robo o pérdida de documentos', en: 'Overcharging, theft or lost documents' }, '123')}
+    ${callRow({ es: 'Casa del Consumidor (SIC)', en: 'Consumer office (SIC)' }, { es: 'Quejas contra un negocio. 01 8000 910 165', en: 'Complaints about a business. 01 8000 910 165' }, '018000910165', L({ es: 'Llamar', en: 'Call' }))}
+    <div class="sl"><div><b>${L({ es: 'Denuncia virtual', en: 'Online police report' })}</b><small>${L({ es: 'Página de la Policía', en: 'Police website' })}</small></div><a class="call ink" href="https://adenunciar.policia.gov.co/adenunciar/" target="_blank" rel="noopener">${L({ es: 'Abrir', en: 'Open' })}</a></div>
+  </div>
+  <div class="card mt2"><h3>${L({ es: 'Más de la Secretaría de Turismo', en: 'More from the Tourism Office' })}</h3>
+    <div class="btns">${linkBtn(ATL + (LANG === 'es' ? '' : 'home/'), 'atuladocartagena.com', 'sm red')}${linkBtn(ATL + 'wp-content/uploads/2026/01/ES_CityMapCTG.pdf', L({ es: 'Mapa de la ciudad', en: 'City map' }), 'sm')}${linkBtn(ATL + 'wp-content/uploads/2025/12/canales-atencion.pdf', L({ es: 'Todos los canales', en: 'All channels' }), 'sm')}${linkBtn('https://www.visitcartagena.com.co/', 'Visit Cartagena', 'sm')}</div>
+    <p class="small muted mt">${L({ es: 'Datos de atuladocartagena.com, consultados el 26 de diciembre de 2026. Esta app es de la familia, no de la Alcaldía.', en: 'Data from atuladocartagena.com, checked on 26 December 2026. This is a family app, not a city government one.' })}</p></div>`;
 
 let dayTab = 0;
 V.plan = () => `
@@ -338,11 +394,14 @@ V.sos = () => `
     <a class="sosbtn" href="tel:123"><strong>123</strong><span>${L({ es: 'Emergencias', en: 'Emergencies' })}</span><small>${L({ es: 'Policía, ambulancia, bomberos', en: 'Police, ambulance, fire' })}</small></a>
     <a class="sosbtn ink" href="tel:132"><strong>132</strong><span>${L({ es: 'Cruz Roja', en: 'Red Cross' })}</span><small>${L({ es: 'Ambulancia', en: 'Ambulance' })}</small></a>
   </div>
+  <div class="status-list mt2">${CALLS.map(c => callRow(...c)).join('')}</div>
   <div class="status-list mt2">
+    <div class="sl"><div><b>Nuevo Hospital de Bocagrande</b><small>${L({ es: 'Calle 5A #6-49, Castillogrande, cerca del apartamento. 320 542 1973', en: 'Calle 5A #6-49, Castillogrande, near the apartment. +57 320 542 1973' })}</small></div><a class="call" href="tel:+573205421973">${L({ es: 'Llamar', en: 'Call' })}</a></div>
     <div class="sl"><div><b>Hospital Infantil Napoleón Franco Pareja</b><small>${L({ es: 'Urgencias para niños. Bocagrande.', en: 'Children\'s ER. Bocagrande.' })}</small></div><a class="call" href="${gmaps('Hospital Infantil Napoleón Franco Pareja Cartagena')}" target="_blank" rel="noopener">${L({ es: 'Mapa', en: 'Map' })}</a></div>
     <div class="sl"><div><b>Hospital Universitario del Caribe</b><small>${L({ es: 'Urgencias 24 horas. Zaragocilla.', en: '24-hour ER. Zaragocilla.' })}</small></div><a class="call ink" href="${gmaps('Hospital Universitario del Caribe Cartagena')}" target="_blank" rel="noopener">${L({ es: 'Mapa', en: 'Map' })}</a></div>
   </div>
   <div class="card mt2 reveal"><h3>${L({ es: 'Guía completa de la ciudad', en: 'Full city guide' })}</h3><p class="small">${L({ es: 'Transcaribe, lugares, mapa, clima, cómo hablar costeño y el nuevo Gran Malecón del Mar.', en: 'Transcaribe, places, map, weather, how to speak costeño and the new Gran Malecón del Mar.' })}</p><div class="btns">${linkBtn(GUIA, 'Cartagena para Latinos', 'red')}</div></div>
+  <div class="btns"><button class="btn block" onclick="go('ciudad')">${L({ es: 'Tarifas oficiales, información y reclamos', en: 'Official fares, information and complaints' })}</button></div>
   <div class="btns"><button class="btn red block" onclick="openShow()">${L({ es: 'Me perdí: mostrar la dirección', en: 'I\'m lost: show the address' })}</button></div>`;
 
 /* ---------- Fechas ---------- */
@@ -507,7 +566,7 @@ function heroSetup() {
 }
 
 /* ---------- Render y navegación ---------- */
-const VIEWS = ['home', 'plan', 'stay', 'nye', 'money', 'list', 'tips', 'sos'];
+const VIEWS = ['home', 'ciudad', 'plan', 'stay', 'nye', 'money', 'list', 'tips', 'sos'];
 let current = 'home';
 function render() {
   document.documentElement.lang = LANG;

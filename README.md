@@ -12,6 +12,7 @@ App: https://nuestro-31-cartagena.netlify.app/
 - Cuentas del paseo: gastos comunes divididos por persona y por familia, y envío por WhatsApp.
 - Lista para empacar, consejos para un grupo grande en temporada alta, emergencias y enlace a la guía Cartagena para Latinos.
 - Sección "Dónde nos quedamos" con fotos. Incluye la dirección del Edificio Portofino, con "Llévame a casa", "Mostrar al taxista" y envío por WhatsApp. Cada quien puede guardar en su celular otra versión con el número de apartamento.
+- Sección "Cartagena a tu lado": tarifas oficiales por el chat de la ciudad, Catalina, puntos de información, cuidados y reclamos, con datos de atuladocartagena.com (Secretaría de Turismo).
 
 ## Archivos
 
